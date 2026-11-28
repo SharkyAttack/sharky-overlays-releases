@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.144** of the public test version. Settings → About → What's new lists every change.*
+*Covers version **0.4.147** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -13,11 +13,14 @@ It's a test version. Please tell 76SHARKY what works and what doesn't (see **Sen
 ### Install
 1. Download **SharkyOverlays-win-Setup.exe** from the releases page: https://github.com/SharkyAttack/sharky-overlays-releases/releases/latest
 2. Run it. Windows may say **"Windows protected your PC"**, because the app isn't signed yet. Click **More info**, then **Run anyway**.
+
 3. It installs for your Windows user only (no admin needed) and opens. You'll find **SHARKY Overlays** on your Desktop and in the Start menu, with a shark-tooth icon.
 
 ### Updates
 - The app looks for a new version a minute after it starts and every 4 hours, **never while iRacing runs**, and downloads it quietly.
 - When one is ready, **Update ready** appears at the top of the app window and in the tray menu. Click **Restart now** when you're not driving. The app never restarts on its own; it comes back with its window open.
+
+![The Update ready band with Restart now](images/update-ready.png)
 
 ### Uninstall
 Windows **Settings → Apps → Installed apps → SHARKY Overlays → Uninstall**. Your settings stay in `%LOCALAPPDATA%\76SHARKY\SHARKY Overlays`; delete that folder too if you want them gone.
@@ -38,9 +41,11 @@ The icon bar on the left has the places:
 - **Stream:** only once you switch the stream tools on (section 8).
 - **Race data:** your sessions, fuel and distance, driver tags (section 7).
 - **Tools:** **Rig health**, **Self-test** and **VR** (sections 9 and 10).
-- **Settings:** hotkeys, administrator mode, Start with Windows, units, race positions, monitors, About.
+- **Settings:** hotkeys, administrator mode, Start with Windows, units, race positions, monitors, and **About and help** (this manual, What's new, Send logs).
 
 The **top bar** has the Layout picker, the Car picker, **▶ Simulate**, **✎ Arrange on monitors**, **Hide overlays**, **Units** and **⏻ Quit**.
+
+![The app window on Home](images/app-home.png)
 
 ---
 
@@ -56,6 +61,8 @@ Press **Alt+Shift+B**, click **✎ Arrange on monitors**, or click the round **p
 
 ### Adding overlays
 **Overlays → + Add overlay**: pick the monitor at the top (Centre, Left, Right, Top), then **Add to** on the overlay you want. It appears in the middle of that monitor and its page opens.
+
+![The Add overlay page](images/add-overlay.png)
 
 ### Layouts and per-car layouts
 - **Layouts:** keep different arrangements (say "Triples" and "Single screen") and switch with the **Layout** picker in the top bar. The **⋯** beside it makes, copies, renames and deletes layouts.
@@ -76,11 +83,15 @@ Five looks; each overlay can have its own, or pick one and press **Use for all**
 | **Kerb** | A broadcast timing tower: every row its own capsule. |
 | **Worn Out Racers** | Navy glass with red, white and blue stripes. |
 
+![The five looks on the Looks page](images/looks.png)
+
 ---
 
 ## 4. The overlays
 
 **Every overlay** has, on its page: its **Look**, **Text size** (60–160 %), **Width** and **Height**, **Background** (how see-through; text stays bright), **Units**, **Colours** (the look's, or any colour you pick) and **When it shows** (whenever you're in a session, or only out on track). Hover any setting for help, or type in **Find a setting**.
+
+![An overlay's page: preview and settings](images/overlay-page.png)
 
 | Overlay | What it shows |
 |---|---|
@@ -97,18 +108,30 @@ Five looks; each overlay can have its own, or pick one and press **Use for all**
 | **Shift lights** | Lights that fill with the revs, from each car's own shift points. |
 | **Pit stop** | Pick tyres, fuel and service for your next stop without leaving iRacing. |
 
+![Delta, Sectors and Shift lights](images/delta-sectors-shift.png)
+
 ### Relative and Standings
+
+![Relative](images/relative.png)
+
 - **Columns:** pick a preset (Full, Compact) or switch any column on or off yourself, then drag them into any order in **Column order**.
 - **Header and footer bars:** up to 4 small readouts each (laps, time left, position, SOF, incidents, fuel, brake bias, temperatures…). The **flag banner** shows the current flag above the overlay.
 - **Standings → Show:** every driver, or just the top and the cars around you. When everyone doesn't fit, the text shrinks first, then other classes fold up; your row always shows.
 - **Race positions** (Settings): **Live** follows the cars on track; **iRacing's official** changes only at the line.
 
+![Standings with two classes](images/standings.png)
+
 ### Inputs
 - **Parts:** switch each part on or off and change their order (Parts card).
 - **Tyres:** colour = heat against the car's tyre window, height = tread left. iRacing only measures them in your pit stall, so they show **AT THIS STOP**, then **LAST STOP** on track.
 - **Click a tyre** to change it (or keep it) at your next stop. The **pit icons** beside them switch auto fuel, tear-off and fast repair.
+
 - **Auto fuel** needs a one-time setup: in iRacing, put `#!autofuel$` in one of your chat macros, then pick its number under **Auto fuel macro** in Inputs' Tyres & pit buttons card.
 - **Pit box strip:** on pit road, a strip shows pit entry and exit, your box and you, counting down to your box ("BOX 42 m"); green IN BOX, red PAST. The app knows many tracks' pit roads already; on a new one it **learns the pit entry and exit the first time you drive through**, and until then the exit is a guess, drawn dashed.
+
+![Inputs with tyres and pit icons](images/inputs.png)
+
+![The pit box strip on pit road](images/pit-box-strip.png)
 
 ### Pit clicks need administrator mode (if iRacing uses it)
 If you run iRacing **as administrator**, the app must be too, or Windows blocks the clicks. The overlay then says so in red. Fix it with **Restart as administrator (pit clicks)** in the tray, or turn on **Settings → App → Always start as administrator** (Windows asks once).
@@ -120,25 +143,35 @@ Add it with **+ Add overlay → Pit stop**.
 - **Service:** **TEAR-OFF** and **FAST REPAIR** (with how many are left).
 - A new car's tyre rule (each tyre, sides only, all four) is learned from what iRacing does after your first clicks.
 
+![The Pit stop overlay: tyres, Fuel and Service](images/pit-stop.png)
+
 ### Fuel
 - **Click any row** (Average, Last 5…) to make it your strategy; the header and pit window use it.
 - **Spare laps** (Fuel's page → Pit stop card, 1 to 5): how many extra laps the "+N laps" figure adds, in Fuel's header and in the pit fuel.
 - **Set iRacing's pit fuel** (Off, Next stop, +N laps): the app keeps iRacing's pit fuel at that amount, never while you're in your box.
 - Fuel per lap comes from clean laps, remembered per car and track. Until you've done one, Fuel says it needs a clean lap.
 
+![The Fuel overlay](images/fuel.png)
+
 ### Track map
 - Maps for **every iRacing track** come with the app. If you ever drive a track without one, it shows a plain line and the map comes in an app update.
 - **Name tags** (Cars card, off to start): each driver's name follows their car (their league nickname if the session has one, otherwise a short name like "J. Smith"). Your car has none; where names would overlap, the ones further from you hide.
 - Also: corner numbers and names, start-finish, sector colours, **PIT IN / PIT OUT**, the safety car, **Rotate**, a **Track thickness** slider and a **wind dial**.
 
+![The Track map with name tags](images/trackmap-name-tags.png)
+
 ### Side spotter
 Its own settings: which monitor each glow uses, width, strength, the two colours, pit road, the rejoin warning, and **Try it** to see the glow for 3 seconds.
+
+![The Side spotter's Where it glows card, with Try it](images/side-spotter.png)
 
 ---
 
 ## 5. Simulate
 
-**▶ Simulate** (top bar, Home or tray) shows your overlays on a still, made-up scene while iRacing is closed: **On track**, **Pit road** or **In the garage**, in the car picked in the top bar. Nothing moves, nothing is sent to iRacing and nothing is counted. An amber **SIMULATING** band shows it's on; **■ Stop** ends it, and so does starting iRacing.
+**▶ Simulate** (top bar, Home or tray) shows your overlays on a still scene while iRacing is closed, with drivers from 76SHARKY's league (made-up speeds and ratings): **On track**, **Pit road** or **In the garage**, in the car picked in the top bar. Nothing moves, nothing is sent to iRacing and nothing is counted. An amber **SIMULATING** band shows it's on; **■ Stop** ends it, and so does starting iRacing.
+
+![The SIMULATING band](images/simulate.png)
 
 ---
 
@@ -169,6 +202,9 @@ There's no sign-in in this version, so the app keeps what it sees while you driv
 ## 8. Streaming with OBS (optional)
 
 Off to start. Turn on **Settings → App → Stream tools** if you stream. You then get:
+
+![Settings, App, Stream tools](images/stream-tools-switch.png)
+
 - an **On stream** tab on each overlay: its stream version, the same as your monitors unless you change something (a setting that differs shows "≠ monitors"), and its **OBS link** and size;
 - the **Stream** place, with **Status** (every overlay's link, **Copy all OBS links**), **Crew** and the **OBS check**.
 
@@ -181,6 +217,8 @@ Off to start. Turn on **Settings → App → Stream tools** if you stream. You t
 
 The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The app must be running while OBS is open.
 
+![Stream, OBS check](images/obs-check.png)
+
 **Crew:** add **your Twitch channel** to list who chatted, subbed, gifted, cheered or raided in the last 8 hours. The app only reads chat, anonymously; it never posts. **Hide these accounts** keeps bots out.
 
 ---
@@ -192,6 +230,9 @@ The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The
 - Press **Alt+Shift+M** (or **⚑ Mark this moment**) when something feels wrong.
 - Afterwards the report opens on that moment with the likely cause (another window taking focus, data stalls, busy programs, USB drop-outs, a shift that didn't get through) and what was ruled out.
 - **Learn my paddles** sets up the shift check.
+
+![Rig health: Watch this session and Mark this moment](images/rig-health.png)
+
 - It only reads; it never changes iRacing or your other programs.
 
 **Tools → Self-test** checks the app stays light on your PC: with iRacing closed, it plays a recorded session on your layout for about a minute and reports CPU, memory and drawing times. It plays your biggest recording (**Settings → App → Record every session** keeps one of each session you drive), or a made-up demo race if you have none yet.
@@ -207,19 +248,27 @@ Your overlays as panels in your headset, through **OpenKneeboard** (free; instal
 - Each panel has every feature of its monitor version, made bigger to read in a headset, with a **suggested size** at 70 and 100 cm.
 - **Sharpness:** Standard (Quest, Index, PSVR2) or High resolution (Pimax, Bigscreen Beyond and similar).
 
+![Tools, VR](images/vr-check.png)
+
 ---
 
 ## 11. Race admin tools (for hosts)
 
 For races **you host as an admin**. Your monitors only: they never show on stream.
+- It's new and hasn't been tried in a real race yet: start with the typing test, and tell 76SHARKY how it goes.
 - **Turn on:** on Standings' page, in the **Race admin** card, switch on **Admin button**. An **⚑ ADMIN** button appears on Standings' header: click it, press **Alt+Shift+A**, or use the tray to turn the tools on and off. They switch off by themselves when you leave the event.
 - **First, test it:** in a session you host, press **Admin typing test (!help)** in the same card. If iRacing shows its help in chat, the app's typing reaches iRacing.
 - **Right-click a driver:** Drive-through, Clear penalty, End of line, Wave by, Mute / Allow chat, and (asking first) Disqualify or Remove.
-- **Race control panel**, under Standings: throw a yellow (asks first), caution laps −1 / +1, restart single or double file, pit road open or closed, **Clear all** (every driver's penalties) and **Next session** (both ask first), and while gridding, hold the grid 2, 5 or 10 minutes or start now.
+
+![The race admin driver menu](images/race-admin-menu.png)
+
+- **Race control panel**, under Standings: throw a yellow (asks first), caution laps −1 / +1, restart single or double file, pit road open or closed, **Clear all** (every driver's penalties; asks first), and while gridding, hold the grid 2, 5 or 10 minutes or start now. To move to the next session, type `!advance` in iRacing's chat yourself; there's no button for it, on purpose.
+
+![The race control panel under Standings](images/race-admin-panel.png)
+
 - Buttons and questions stay at the overlay's text size, since you press them while driving; a long name goes onto two lines.
 - Each command is typed into iRacing's chat for you (keyboard controls pause for a split second; your wheel buttons keep working). A chip says **Sent**, then **Done**, or **Not taken** if iRacing didn't take it.
 - **What you use** (same card) switches each action on or off.
-- It's new and hasn't been tried in a real race yet: start with the typing test, and tell 76SHARKY how it goes.
 
 ---
 
@@ -241,5 +290,8 @@ For races **you host as an admin**. Your monitors only: they never show on strea
 | Update ready, but nothing happened | Click **Restart now** (app window or tray). It never restarts while you might be driving. |
 | "Windows protected your PC" | The app isn't signed yet: **More info → Run anyway**. |
 
-### Sending your logs
-If something goes wrong, **Settings → About → Send logs** puts a zip of the app's logs on your Desktop. Send it to 76SHARKY however you like. It has no layouts, passwords or anything else of yours, just what the app did. **What's new** (also under About) lists every change.
+### This manual, and sending your logs
+**Settings → About and help → User manual** opens this manual. If something goes wrong, **Settings → About and help → Send logs** puts a zip of the app's logs on your Desktop. Send it to 76SHARKY however you like. It has no layouts, passwords or anything else of yours, just what the app did. **What's new** (also there) lists every change.
+
+![Settings, About, Send logs](images/send-logs.png)
+
