@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.150** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.155** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -18,7 +18,7 @@ It's a test version. Please tell 76SHARKY what works and what doesn't (see **Sen
 
 ### Updates
 - The app looks for a new version as soon as it starts (if there's no internet yet, it tries again shortly), then every 4 hours, and downloads it quietly. **Never while iRacing runs:** it looks again 10 minutes later.
-- When one is ready, **Update ready** appears at the top of the app window and in the tray menu. Click **Restart now** when you're not driving. The app never restarts on its own; it comes back with its window open.
+- When one is ready, **Update ready** appears at the top of the app window and in the tray menu (the tray icon's tooltip says so too). **Settings → About and help** shows how the last check went ("You're up to date"). Click **Restart now** when you're not driving. The app never restarts on its own; it comes back with its window open.
 
 ![The Update ready band with Restart now](images/update-ready.png)
 
@@ -32,6 +32,7 @@ Windows **Settings → Apps → Installed apps → SHARKY Overlays → Uninstall
 - **Opening the app:** the SHARKY Overlays shortcut, or click the **shark tooth** in the tray (bottom right of the taskbar). Right-click the tooth for a menu: open the app, Arrange, Hide overlays, Units, Simulate, Quit.
 - **Closing the window** doesn't stop your overlays; it just tidies the window away. **⏻ Quit** (top bar, Home or tray) stops everything.
 - **Start with Windows** (Settings → App) starts the app quietly in the tray when you sign in.
+- **The first time,** the app opens on **Home** and suggests **▶ Simulate** while iRacing isn't running. Home's **Get set up** list offers Simulate, administrator mode and this manual.
 - **When overlays show:** only while you're in an iRacing session. They hide 8 seconds after you leave. To see them without iRacing, use **▶ Simulate** (section 5).
 
 ### The app window
@@ -70,7 +71,7 @@ Press **Alt+Shift+B**, click **✎ Arrange on monitors**, or click the round **p
 - **Back to default ×** (while arranging in a car with its own layout) deletes that car's layout.
 
 ### Units
-The **Units** button in the top bar (and the tray) sets **Metric**, **Imperial** or **Both** on every overlay at once. Under Both, click again to swap which unit is big. A new install starts in **Imperial**; your own choice is always kept.
+The **Units** button in the top bar (and the tray) sets **Metric**, **Imperial** or **Both** on every overlay at once. The first click on **Both** keeps your current unit as the big one; click Both again to swap them. Choosing Both on one overlay's page works the same way. A new install starts in **Imperial**; your own choice is always kept.
 
 ### Looks
 Five looks; each overlay can have its own, or pick one and press **Use for all** on **Overlays → Looks**.
@@ -133,8 +134,8 @@ Five looks; each overlay can have its own, or pick one and press **Use for all**
 
 ![The pit box strip on pit road](images/pit-box-strip.png)
 
-### Pit clicks need administrator mode (if iRacing uses it)
-If you run iRacing **as administrator**, the app must be too, or Windows blocks the clicks. The overlay then says so in red. Fix it with **Restart as administrator (pit clicks)** in the tray, or turn on **Settings → App → Always start as administrator** (Windows asks once).
+### Pit clicks and race admin need administrator mode (if iRacing uses it)
+If you run iRacing **as administrator**, the app must be too, or Windows blocks the clicks. When a pit click can't go through, the overlay always says why. Fix it with **Restart as administrator** (for pit clicks and race admin) in the tray, or turn on **Settings → App → Always start as administrator** (Windows asks once).
 
 ### Pit stop overlay
 Add it with **+ Add overlay → Pit stop**.
@@ -228,7 +229,7 @@ The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The
 **Tools → Rig health** finds the likely cause of lag and missed shifts.
 - Switch on **Watch this session**; it then watches every session until you switch it off.
 - Press **Alt+Shift+M** (or **⚑ Mark this moment**) when something feels wrong.
-- Afterwards the report opens on that moment with the likely cause (another window taking focus, data stalls, busy programs, USB drop-outs, a shift that didn't get through) and what was ruled out.
+- Afterwards the report opens on that moment with the likely cause (another window taking focus, and which one; data stalls; busy programs, one note per busy stretch; USB drop-outs; a shift that didn't get through) and what was ruled out.
 - **Learn my paddles** sets up the shift check.
 
 ![Rig health: Watch this session and Mark this moment](images/rig-health.png)
@@ -243,7 +244,7 @@ The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The
 
 Your overlays as panels in your headset, through **OpenKneeboard** (free; install it yourself from openkneeboard.com). Works with Pimax, Quest, Bigscreen Beyond, Index and others. Still new, so tell 76SHARKY how it goes.
 1. **Tools → VR → VR check** says what the app sees (your VR software, SteamVR, OpenKneeboard) and what to do. It only reads.
-2. **Add to OpenKneeboard** offers your overlays as SHARKY panels (**Remove** takes them out again).
+2. **Add to OpenKneeboard** offers your overlays as SHARKY panels (**Remove** takes them out again). If OpenKneeboard isn't installed yet, it says so.
 3. Restart OpenKneeboard, add a tab → **SHARKY** → a panel, and place it in OpenKneeboard's own settings.
 - Each panel has every feature of its monitor version, made bigger to read in a headset, with a **suggested size** at 70 and 100 cm.
 - **Sharpness:** Standard (Quest, Index, PSVR2) or High resolution (Pimax, Bigscreen Beyond and similar).
@@ -268,7 +269,7 @@ For races **you host as an admin**. Your monitors only: they never show on strea
 
 - Buttons and questions stay at the overlay's text size, since you press them while driving; a long name goes onto two lines.
 - Each command is typed into iRacing's chat for you (keyboard controls pause for a split second; your wheel buttons keep working). A chip says **Sent**, then **Done**, or **Not taken** if iRacing didn't take it.
-- **What you use** (same card) switches each action on or off.
+- **What you use** (same card) switches each action on or off. A greyed button says why when you click it (for example "only under caution").
 
 ---
 
@@ -287,11 +288,11 @@ For races **you host as an admin**. Your monitors only: they never show on strea
 | The Track map shows a plain line | That track's map isn't in your version yet; it comes in an update. |
 | An overlay in OBS is blank | Is the app running? Is "Shutdown source when not visible" off? Right-click the source → **Refresh**. |
 | Race admin says "Not taken" | You may not be an admin of this session (the host has to promote you). Try **Admin typing test** in a session you host. |
-| Update ready, but nothing happened | Click **Restart now** (app window or tray). It never restarts while you might be driving. |
+| Update ready, but nothing happened | Click **Restart now** (app window or tray); it shows Restarting…. It never restarts while you might be driving. |
 | "Windows protected your PC" | The app isn't signed yet: **More info → Run anyway**. |
 
 ### This manual, and sending your logs
-**Settings → About and help → User manual** opens this manual. If something goes wrong, **Settings → About and help → Send logs** puts a zip of the app's logs on your Desktop. Send it to 76SHARKY however you like. It has no layouts, passwords or anything else of yours, just what the app did. **What's new** (also there) lists every change.
+**Settings → About and help → User manual** opens this manual. If something goes wrong, **Settings → About and help → Send logs** puts a zip of the app's logs (today's included) on your Desktop and says where it saved it. Send it to 76SHARKY however you like. It has no layouts, passwords or anything else of yours, just what the app did. **What's new** (also there) lists every change.
 
 ![Settings, About, Send logs](images/send-logs.png)
 
