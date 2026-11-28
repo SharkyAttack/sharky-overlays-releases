@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.155** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.161** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -123,7 +123,8 @@ Five looks; each overlay can have its own, or pick one and press **Use for all**
 ![Standings with two classes](images/standings.png)
 
 ### Inputs
-- **Parts:** switch each part on or off and change their order (Parts card).
+- **Wheel:** pick its shape: Round, GT, Formula, the shark tooth, the WOR shield, the **SHARKY mascot** (its head in a ring in the look's accent colour, with a gap at the top for straight ahead), or **Custom…**, a picture of your own wheel (PNG is best; WebP, JPG, BMP and GIF work). It turns with your steering, on your monitors and on stream. For your own picture, the **Your picture** card sets which way is straight ahead, whether it fills the circle, its size, the top mark, and where it turns (drag it in the preview). The picture stays on your PC.
+- **Parts:** switch each part on or off (weather, trace, pedal bars, wheel, gear and speed, wind, tyres). With gear and speed off, the pit limiter moves under the wheel; with the wheel off too, it shows in the trace's corner and change their order (Parts card).
 - **Tyres:** colour = heat against the car's tyre window, height = tread left. iRacing only measures them in your pit stall, so they show **AT THIS STOP**, then **LAST STOP** on track.
 - **Click a tyre** to change it (or keep it) at your next stop. The **pit icons** beside them switch auto fuel, tear-off and fast repair.
 
@@ -194,7 +195,7 @@ They work while iRacing is in front. Change them in **Settings → Hotkeys**; a 
 There's no sign-in in this version, so the app keeps what it sees while you drive:
 - **Sessions:** each session you drive with the app running, with your finish, laps, best lap, incidents and distance.
 - **Fuel & distance:** fuel per lap for each car and track, and the odometer.
-- **Drivers & tags:** tag drivers you want to recognise (friends, people to watch). Tags show as small icons after their names in Relative and Standings. Use **+ Tag a driver** and tag them by name.
+- **Drivers & tags:** tag drivers you want to recognise (friends, people to watch). Tags show as small icons after their names in Relative and Standings. Use **+ Tag a driver** and tag them by name. **Manage tags** opens a box under the drivers list: rename word tags or move them to another group (five coloured group buttons), and add **picture tags of your own** (choose a picture, name it, add it; the app keeps a small copy on your PC).
 - **Your iRacing history** (every past session, iRating and safety rating charts) comes later with **Sign in with iRacing**, once iRacing approves the app. Until then Career says there's no history yet.
 - **Record every session** (Settings → App) keeps a recording of each session.
 
