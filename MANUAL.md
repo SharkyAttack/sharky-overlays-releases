@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.147** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.150** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -17,7 +17,7 @@ It's a test version. Please tell 76SHARKY what works and what doesn't (see **Sen
 3. It installs for your Windows user only (no admin needed) and opens. You'll find **SHARKY Overlays** on your Desktop and in the Start menu, with a shark-tooth icon.
 
 ### Updates
-- The app looks for a new version a minute after it starts and every 4 hours, **never while iRacing runs**, and downloads it quietly.
+- The app looks for a new version as soon as it starts (if there's no internet yet, it tries again shortly), then every 4 hours, and downloads it quietly. **Never while iRacing runs:** it looks again 10 minutes later.
 - When one is ready, **Update ready** appears at the top of the app window and in the tray menu. Click **Restart now** when you're not driving. The app never restarts on its own; it comes back with its window open.
 
 ![The Update ready band with Restart now](images/update-ready.png)
