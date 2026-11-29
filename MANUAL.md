@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.161** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.167** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -61,7 +61,7 @@ Press **Alt+Shift+B**, click **✎ Arrange on monitors**, or click the round **p
 - Finish with **✓ Done** (beside the pencil), Alt+Shift+B again, or the tray.
 
 ### Adding overlays
-**Overlays → + Add overlay**: pick the monitor at the top (Centre, Left, Right, Top), then **Add to** on the overlay you want. It appears in the middle of that monitor and its page opens.
+**Overlays → + Add overlay**: pick the monitor at the top (Centre, Left, Right, Top), then **Add Overlay** on the one you want. It appears in the middle of that monitor and its page opens.
 
 ![The Add overlay page](images/add-overlay.png)
 
@@ -90,7 +90,7 @@ Five looks; each overlay can have its own, or pick one and press **Use for all**
 
 ## 4. The overlays
 
-**Every overlay** has, on its page: its **Look**, **Text size** (60–160 %), **Width** and **Height**, **Background** (how see-through; text stays bright), **Units**, **Colours** (the look's, or any colour you pick) and **When it shows** (whenever you're in a session, or only out on track). Hover any setting for help, or type in **Find a setting**.
+**Every overlay** has, on its page: its **Look**, **Text size** (60–160 %), **Width** and **Height**, **Background** (how see-through; text stays bright), **Units**, **Colours** (the look's, or any colour you pick) and **When it shows** (**Only while driving**: in the car on track; or **In & out of the car**: the garage and menus too). Hover any setting for help, or type in **Find a setting**.
 
 ![An overlay's page: preview and settings](images/overlay-page.png)
 
@@ -257,10 +257,11 @@ Your overlays as panels in your headset, through **OpenKneeboard** (free; instal
 ## 11. Race admin tools (for hosts)
 
 For races **you host as an admin**. Your monitors only: they never show on stream.
-- It's new and hasn't been tried in a real race yet: start with the typing test, and tell 76SHARKY how it goes.
-- **Turn on:** on Standings' page, in the **Race admin** card, switch on **Admin button**. An **⚑ ADMIN** button appears on Standings' header: click it, press **Alt+Shift+A**, or use the tray to turn the tools on and off. They switch off by themselves when you leave the event.
+- It's new: the typing test has worked on 76SHARKY's rig, but start with it in your own hosted session too, and tell 76SHARKY how it goes.
+- **Turn on:** on Standings' page, in the **Race admin** card, switch on **Admin button**. An **⚑ ADMIN** button appears on Standings' header (easy to spot even while off): click it, press **Alt+Shift+A**, or use the tray to turn the tools on and off. They switch off by themselves when you leave the event.
 - **First, test it:** in a session you host, press **Admin typing test (!help)** in the same card. If iRacing shows its help in chat, the app's typing reaches iRacing.
-- **Right-click a driver:** Drive-through, Clear penalty, End of line, Wave by, Mute / Allow chat, and (asking first) Disqualify or Remove.
+- **Each driver's row,** while admin is on, starts with two buttons before the name: **⚑ ADMIN** opens their menu beside it (or right-click the row), and **CLEAR** clears that driver's penalty (dimmed when they have none). You can move both in Standings' **Column order**.
+- **The menu:** Drive-through, Clear penalty, End of line, Wave by, Mute / Allow chat. **Disqualify** and **Remove from session** start switched off; turn them on in **What you use** if you want them (they ask first).
 
 ![The race admin driver menu](images/race-admin-menu.png)
 
@@ -278,7 +279,7 @@ For races **you host as an admin**. Your monitors only: they never show on strea
 
 | What you see | Try |
 |---|---|
-| Overlays don't show | They show only while you're in a session. Check **Hide overlays**, the overlay's **Shown on my monitors** switch, and **When it shows**. Arrange or Simulate shows them any time. |
+| Overlays don't show | They show only while you're in a session. Check **Hide overlays**, the overlay's **Shown on my monitors** switch, and **When it shows** (Only while driving hides it in the garage and menus). Arrange or Simulate shows them any time. |
 | They vanished when I left iRacing | As designed: they hide 8 s after the session ends. |
 | Clicking a tyre or pit icon does nothing | iRacing runs as administrator and the app doesn't: **Restart as administrator (pit clicks)** in the tray. Also check **Clickable tyres** is on. |
 | A hotkey does nothing | Another program has it. Pick another in **Settings → Hotkeys**. |
