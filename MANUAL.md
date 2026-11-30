@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.167** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.171** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -18,7 +18,7 @@ It's a test version. Please tell 76SHARKY what works and what doesn't (see **Sen
 
 ### Updates
 - The app looks for a new version as soon as it starts (if there's no internet yet, it tries again shortly), then every 4 hours, and downloads it quietly. **Never while iRacing runs:** it looks again 10 minutes later.
-- When one is ready, **Update ready** appears at the top of the app window and in the tray menu (the tray icon's tooltip says so too). **Settings → About and help** shows how the last check went ("You're up to date"). Click **Restart now** when you're not driving. The app never restarts on its own; it comes back with its window open.
+- When one is ready, **Update ready** appears at the top of the app window and in the tray menu (the tray icon's tooltip says so too). **Settings → About and help → Updates** shows how the last check went ("You're up to date"); **Check now** looks for a new version right away. Click **Restart now** when you're not driving. The app never restarts on its own; it comes back with its window open.
 
 ![The Update ready band with Restart now](images/update-ready.png)
 
@@ -116,7 +116,7 @@ Five looks; each overlay can have its own, or pick one and press **Use for all**
 ![Relative](images/relative.png)
 
 - **Columns:** pick a preset (Full, Compact) or switch any column on or off yourself, then drag them into any order in **Column order**.
-- **Header and footer bars:** up to 4 small readouts each (laps, time left, position, SOF, incidents, fuel, brake bias, temperatures…). The **flag banner** shows the current flag above the overlay.
+- **Header and footer bars:** up to 4 small readouts each (laps, time left, position, SOF, incidents, fuel, brake bias, track and air temperature…). **Water temp** and **Oil temp** turn yellow near the car's limit and red when iRacing warns. The **flag banner** shows the current flag above the overlay.
 - **Standings → Show:** every driver, or just the top and the cars around you. When everyone doesn't fit, the text shrinks first, then other classes fold up; your row always shows.
 - **Race positions** (Settings): **Live** follows the cars on track; **iRacing's official** changes only at the line.
 
@@ -270,7 +270,7 @@ For races **you host as an admin**. Your monitors only: they never show on strea
 ![The race control panel under Standings](images/race-admin-panel.png)
 
 - Buttons and questions stay at the overlay's text size, since you press them while driving; a long name goes onto two lines.
-- Each command is typed into iRacing's chat for you (keyboard controls pause for a split second; your wheel buttons keep working). A chip says **Sent**, then **Done**, or **Not taken** if iRacing didn't take it.
+- Each command is typed into iRacing's chat and sent for you (keyboard controls pause for a split second; your wheel buttons keep working). A chip says **Sent**, then **Done**, or **Not taken** if iRacing didn't take it.
 - **What you use** (same card) switches each action on or off. A greyed button says why when you click it (for example "only under caution").
 
 ---
