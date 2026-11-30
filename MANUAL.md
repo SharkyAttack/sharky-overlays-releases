@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.203** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.212** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -15,6 +15,8 @@ It's a test version. Please tell 76SHARKY what works and what doesn't (see **Sen
 2. Run it. Windows may say **"Windows protected your PC"**, because the app isn't signed yet. Click **More info**, then **Run anyway**.
 
 3. It installs for your Windows user only (no admin needed) and opens. You'll find **SHARKY Overlays** on your Desktop and in the Start menu, with a shark-tooth icon.
+4. If your PC lacks Microsoft's **WebView2** runtime (some Windows 10 editions), the installer adds it first; if the app window still says it's missing, use its button to Microsoft's page, install it, and restart the app. The overlays keep running meanwhile.
+5. **Run iRacing windowed or borderless,** not exclusive fullscreen (iRacing's graphics options). In exclusive fullscreen the overlays can't show on top of it, or iRacing flickers or drops out of fullscreen. **Overlays → All on my monitors** reminds you.
 
 ### Updates
 - The app looks for a new version as soon as it starts (if there's no internet yet, it tries again shortly), then every 4 hours, and downloads it quietly. **Never while iRacing runs:** it looks again 10 minutes later.
@@ -34,6 +36,7 @@ Windows **Settings → Apps → Installed apps → SHARKY Overlays → Uninstall
 - **Start with Windows** (Settings → App) starts the app quietly in the tray when Windows starts.
 - **The first time,** the app starts with **no overlays**: Home and Overlays say **No overlays yet** with **+ Add Overlay**, so you pick the ones you want and where they go (section 3, Adding overlays). Nothing shows over iRacing until you add one. Updates keep the overlays you already have.
 - Home's **Get set up** list offers Simulate, administrator mode, this manual and (optional) the **Auto fuel chat line** (section 4, Inputs). **▶ Simulate** asks you to add an overlay first if you have none.
+- **Changed your monitors?** Plug in, unplug or rearrange a monitor, or change its resolution or scaling, and the overlays, Arrange and Settings follow at once, with no restart. An overlay from a missing monitor waits on the main one and goes back when that monitor returns.
 - **When overlays show:** only while you're in an iRacing session. They hide 8 seconds after you leave. To see them without iRacing, use **▶ Simulate** (section 5).
 
 ### The app window
@@ -70,6 +73,9 @@ Press **Alt+Shift+B**, click **✎ Arrange on monitors**, or click the round **p
 - **Layouts:** keep different arrangements (say "Triples" and "Single screen") and switch with the **Layout** picker in the top bar. The **⋯** beside it makes, copies, renames and deletes layouts.
 - **Per car:** while arranging, **Save for this car** keeps this arrangement for the car you're in; that car loads it by itself from then on. **Save as default** makes it your default for every other car. With iRacing closed, pick a car in the top bar's **Car** picker to set up its layout in advance.
 - **Back to default ×** (while arranging in a car with its own layout) deletes that car's layout.
+
+### Windows display scaling
+On a monitor set above 100 % in Windows display settings (common on 4K and laptop screens), overlays are drawn at that scaling, so they look the same size as on a 100 % monitor. Your saved sizes don't change, and OBS pages aren't affected. Switch it off in **Settings → App → Follow Windows scaling** (on to start). Each overlay's Look card says the size it's drawn at on that monitor.
 
 ### Units
 The **Units** button in the top bar (and the tray) sets **Metric**, **Imperial** or **Both** on every overlay at once. The first click on **Both** keeps your current unit as the big one; click Both again to swap them. Choosing Both on one overlay's page works the same way. A new install starts in **Imperial**; your own choice is always kept.
@@ -247,7 +253,9 @@ New in 0.4.178 and not tried in a session yet, so tell 76SHARKY how it goes.
 | **Alt+Shift+X** | Cancel the handicap race at once |
 | **Alt+Shift+L** | Post the lineup to iRacing's chat (when you host) |
 
-They work while iRacing is in front. Change them in **Settings → Hotkeys**; a crossed-out key means another program already has it.
+They work while iRacing is in front. Change them in **Settings → Hotkeys**; a crossed-out key means another program already has it, and it starts working by itself once that program lets go (the tray and Settings list every taken hotkey).
+- **A lone F key (F1–F12) or a plain letter can't be a hotkey:** the app would get it before iRacing, so that key would stop working in iRacing. Use a combination with Ctrl, Alt or Shift (Shift+F-keys are fine). If you had one, Settings says so and uses the default until you change it.
+- **Wheel buttons** can't be set as hotkeys directly. To use one, have a Stream Deck, or your wheel's own software, send the key combination.
 
 ---
 
@@ -305,7 +313,9 @@ The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The
 
 **Close iRacing's sim first** (its launcher can stay open). A warning box at the top of the page says so, with a live line saying whether the sim is running; **▶ Run the self-test** is greyed while it is, and a test stops if the sim starts.
 
-**Tools → Self-test** checks the app stays light on your PC. Use it after an update, after changing your layout a lot, or if the overlays feel slow. The app restarts and plays a race on your layout for about a minute (leave the PC alone meanwhile), then shows **App CPU**, **Memory**, **Graphics card**, **Overlay drawing** and **Inputs smoothness**, each passed or failed against its limit, and how busy the rest of the PC was. It plays your biggest recording (**Settings → App → Record every session** keeps one of each session you drive), or a made-up demo race if you have none yet. **Earlier runs** keeps every result with its version.
+![Tools, Self-test: the warning box and Run](images/self-test.png)
+
+**Tools → Self-test** checks the app stays light on your PC. Use it after an update, after changing your layout a lot, or if the overlays feel slow. The app restarts and plays a race on your layout for about a minute (leave the PC alone meanwhile), then shows **App CPU**, **Memory**, **Graphics card**, **Overlay drawing** (for example "99 % of draws took 3.95 ms or less", against "99 % within 4 ms"; any draw over 50 ms gets a note splitting it into the drawing and the wait on the graphics card or screen) and **Inputs smoothness**, each passed or failed against its limit, and how busy the rest of the PC was. A line over its limit only because other programs kept the PC busy shows as **Advice** (amber), not a fail; so does a graphics card figure of 2 to 6 %. It plays your biggest recording (**Settings → App → Record every session** keeps one of each session you drive), or a made-up demo race if you have none yet. **Earlier runs** keeps every result with its version. The limits fit your PC: a short speed check sets how much slower than the reference PC yours is, and the drawing and CPU limits grow with it, within what still looks smooth. It runs once the app has settled (about 10 seconds after it starts with iRacing closed) and again before a self-test's race plays, never while you drive, and uses the middle of its last five readings, so one taken while the PC was busy doesn't change your limits. A PC less than 15 % slower than the reference keeps the reference limits.
 ---
 
 ## 10. VR (OpenKneeboard)
@@ -410,7 +420,9 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 
 | What you see | Try |
 |---|---|
-| Overlays don't show | First check you've added some (a new install starts with none: **+ Add Overlay**). They show only while you're in a session. Check **Hide overlays**, the overlay's **Shown on my monitors** switch, and **When it shows** (Only while driving hides it in the garage and menus). Arrange or Simulate shows them any time. |
+| Overlays don't show | First check you've added some (a new install starts with none: **+ Add Overlay**). Run iRacing **windowed or borderless**, not exclusive fullscreen. They show only while you're in a session. Check **Hide overlays**, the overlay's **Shown on my monitors** switch, and **When it shows** (Only while driving hides it in the garage and menus). Arrange or Simulate shows them any time. |
+| An overlay is off-screen or on a monitor that's gone | An overlay from a missing monitor waits on the main one and goes back when that monitor returns. **Arrange** (Alt+Shift+B) shows where everything is. |
+| Overlays look tiny on a 4K or laptop screen | Switch on **Settings → App → Follow Windows scaling**: overlays are then drawn at that monitor's Windows scaling. |
 | They vanished when I left iRacing | As designed: they hide 8 s after the session ends. |
 | Clicking a tyre or pit icon does nothing | The overlay says why. In a replay, while spectating or out of the car, pit clicks can't change anything. If iRacing runs as administrator and the app doesn't: **Restart as administrator (pit clicks, race admin)** in the tray. Also check **Clickable tyres** is on; with **Click twice to change** on, the first click arms the tyre ("Click again"). |
 | A hotkey does nothing | Another program has it. Pick another in **Settings → Hotkeys**. |
@@ -428,10 +440,11 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 | The Woodpecker says "Not clearing" | You may not be an admin of the session, or that Quick Text Chat line isn't `!clearall$`. Use **Test once**. |
 | Race admin says "Not taken" | You may not be an admin of this session (the host has to promote you). Try **Admin typing test** in a session you host. |
 | Update ready, but nothing happened | Click **Restart now** (app window or tray); it shows Restarting…. It never restarts while you might be driving. |
+| The app window says WebView2 is missing | Install Microsoft's WebView2 runtime with the button in the window (or from Microsoft's site), then restart the app. The overlays work meanwhile. |
 | "Windows protected your PC" | The app isn't signed yet: **More info → Run anyway**. |
 
 ### This manual, and sending your logs
-**Settings → About and help → User manual** opens this manual. If something goes wrong, **Settings → About and help → Logs for 76SHARKY → Zip logs to Desktop** puts a zip of the app's logs (today's included) on your Desktop and says where it saved it. Send it to 76SHARKY however you like. It holds the app's logs, including its health log (which checks passed or failed, and when): just what the app did, with no layouts, passwords or anything else of yours. **What's new** (also there) lists every change.
+**Settings → About and help → User manual** opens this manual. If something goes wrong, **Settings → About and help → Logs for 76SHARKY → Zip logs to Desktop** puts a zip of the app's logs (today's included) on your Desktop and says where it saved it. Send it to 76SHARKY however you like. It holds the app's logs, including its health log (which checks passed or failed, and when), and a short **pc-summary.txt** (Windows, monitors, graphics card, controllers, iRacing's window mode) so a bug report needs fewer questions. It never holds your Windows user name or PC name, layouts, tags, history, passwords or keys; if Rig health was watching, it lists the names of other programs that were running (never their window titles). Hover **Logs for 76SHARKY** for exactly what goes in. **What's new** (also there) lists every change.
 
 ![Settings, About, Logs for 76SHARKY](images/send-logs.png)
 
