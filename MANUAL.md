@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.227** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.243** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -117,10 +117,10 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 | **Standings** | Every class with its SOF and laps; live race positions; pit stops, gaps, fastest laps; every driver, fitted to its monitor. |
 | **Inputs** | Pedal trace and bars, a wheel that turns with yours, gear, speed, pit limiter, tyre temperatures and wear, clickable tyres and pit icons, a pit box strip, a shift-lights strip. |
 | **Fuel** | Fuel and how many laps it lasts, race laps left, what to add at the next stop, the pit window, average / last / last 5 / last 10 rows, min / max, Target 1 and 2. |
-| **Fuel laps** | Fuel's recent-laps list as its own overlay. |
+| **Fuel laps** | Fuel's recent-laps list as its own overlay; it names laps left out as start, pit, caution, tow or outlier. |
 | **Odometer** | Distance driven: this car's total, this session, since your stream started, or every car you've driven, in km or miles. |
 | **Track map** | The track with every car in its class colour, you highlighted, the cars ahead and behind ringed, sectors, PIT IN / PIT OUT, an optional wind dial and name tags. |
-| **Side spotter** | A soft glow from the outer edge of your left or right monitor while a car is beside you (another colour for two or more). Also on pit road, and a warning when you rejoin. |
+| **Side spotter** | A soft glow from the outer edge of your left or right monitor while a car is beside you (another colour for two or more). Also on pit road, and a warning when you rejoin. Dark in qualifying. |
 | **Delta** | Your live gap to a reference lap (your best, session best, last lap, iRacing's optimal…), green when faster. **Alt+Shift+D** steps through the references. |
 | **Sectors** | Your lap in sectors: purple (fastest in class), green (your best), yellow (slower); your last lap and your optimal. |
 | **Shift lights** | Lights that fill with the revs, from each car's own shift points. |
@@ -135,9 +135,10 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 ![Relative](images/relative.png)
 
 - **Columns:** pick a preset (Full, Compact) or switch any column on or off yourself (a new Standings starts on **Custom**, with the same columns as Full; an existing one keeps its preset), then drag them into any order in **Column order**, which starts open on every overlay page that has it.
-- **Header and footer bars:** up to 4 small readouts each (laps, time left, position, SOF, incidents, fuel, **Laps left**, **Fuel time left** and **Spare at flag** on your fuel, brake bias, track and air temperature…). The **Session** chips (0.4.178) are Event left, the running part (labelled QUALIFY, RACE…), Practice, Qualify, Warmup, Race, and the track and PC clocks. **Water temp** and **Oil temp** turn yellow near the car's limit and red when iRacing warns. The **flag banner** shows the current flag above the overlay.
+- **Header and footer bars:** up to 4 small readouts each (laps, time left, position, SOF, incidents, fuel, **Laps left**, **Fuel time left**, **Spare at flag**, **Per lap** and **To add** on your fuel, which match the Fuel overlay exactly (To add is Fuel's Add at next stop: "Full tank" or "No stop" included; laps of fuel always round down, so 4.96 reads 4.9), brake bias, track and air temperature…). In the **Header bar** and **Footer bar** cards, hover a readout in a slot's list (or the slot itself) to see what it shows. The **Session** chips (0.4.178) are Event left, the running part (labelled QUALIFY, RACE…), Practice, Qualify, Warmup, Race, and the track and PC clocks. **Water temp** and **Oil temp** turn yellow near the car's limit and red when iRacing warns. The **flag banner** shows the current flag above the overlay.
 - **Standings → Show:** every driver, or just the top and the cars around you. When everyone doesn't fit, the text shrinks first, then other classes fold up; your row always shows.
 - **Race positions** (Settings): **Live** follows the cars on track; **iRacing's official** changes only at the line.
+- **Start** and **Places +/−** count in your class: Start is your class place at the green flag (before it, iRacing's grid), and Places +/− is how many places you've gained or lost in class since. Classes show in one order everywhere, fastest first. A gap the app can't measure shows "—".
 - **Int and Gap outside a race:** in practice, qualifying, warmup and testing they show the best-lap difference ("0.432"), or "—" for a driver without a timed lap, and laps behind shows "—". In a race they work as before ("1L").
 
 ![Standings with two classes](images/standings.png)
@@ -177,17 +178,19 @@ Add it with **+ Add overlay → Pit stop**.
 ### Fuel
 - **Click any row** (Average, Last 5…) to make it your strategy; the header and pit window use it.
 - **Time until empty** (a switch in the Header card): under the fuel, how long it lasts ("~32:10 until empty") with the race laps left.
+- **Race laps left in a timed race** is one estimate shared by Fuel, the laps chips, Relative's header and Standings' class line, so they always agree. It uses iRacing's own count when it has one, else the leader's recent laps and the time left (counting the lap the leader finishes after the clock runs out), else your own pace. A lapped car is shown one lap fewer, and caution and pit laps don't drag the pace down. Fuel says which it used, for example "~11.90 race laps left · leader's pace · 1 lap down" (or iRacing, your pace, caution); Standings' class line shows a whole number ("L11 / ~18").
+- **Cautions and green-white-checkered (GWC)**, in timed and lap races: under a caution, laps left counts down when the race counts caution laps and holds when it doesn't ("caution" or "caution, laps held"). iRacing doesn't say which, so the app learns it from iRacing's own counts and holds until then, the fuel-safe side ("caution, held: rule unknown"). When the race has GWC on, laps left shows what a GWC could add ("GWC: up to 4 more") and moves live with each attempt ("GWC 1 of 3", "GWC 3 of 3, last"); once the limit is used, "GWC limit: ends under caution". A lapped car is never tagged "lap down" in a lap race.
 - **Spare laps** (Fuel's page → Pit stop card, 0 to 10): how many extra laps the "+N laps" figure adds. There are two: **road** (1 to start) and **oval** (3 to start), and the app uses the one for this track, in Fuel's header, the pit fuel and SHARKY auto fuel.
 - **Left over** can show fuel, laps ("+~1.8 laps") or both; the header's spare at the flag follows it.
 - **Set iRacing's pit fuel** (Off, Next stop, +N laps): the app keeps iRacing's pit fuel at that amount, never while you're in your box.
 - **Target 1 and Target 2** (the **Targets** card): each is **Auto** or **Stint**.
   - **Auto** (to start): Target 1 is the laps this tank lasts at your Average, Target 2 one lap more, each with the most fuel per lap that makes it.
   - **Stint:** set its laps, say 20 (picking Stint on ◎ TARGETS starts it at the laps you've driven since your stop plus what the tank lasts; a Stint left at 0 means the same, and holds steady). It counts the laps you've driven since your last stop ("Target 1 · 5 / 20"), so its per-lap figure is what the rest of the stint needs; "20 / 20 ✓" when you've done it.
-  - **FINISH** (Target 1): the most fuel per lap that gets you to the flag on what's in the tank now, with no more stops. **GWC finish** (Target 2): the same, plus **GWC laps** for a green-white-checkered finish (1 to 6, 2 to start). Both follow the race every lap and stay on until you pick Auto or Stint; they're greyed until Fuel knows the race length.
+  - **FINISH** (Target 1): the most fuel per lap that gets you to the flag on what's in the tank now, with no more stops. **GWC finish** (Target 2): the same, plus **GWC laps** for a green-white-checkered finish. **GWC laps** (Targets card) is **From the race** to start (2 per attempt, up to 6; 0 with GWC off; 2 if the race doesn't say), or a number from 0 to 6 that you set, which stays; the overlay's − / + change it for this race only, and the dock shows the race's setting beside them ("11 + 4 GWC · race: 2 attempts"). Both follow the race every lap, move live when the finish moves (a caution or a GWC attempt), and stay on until you pick Auto or Stint; they're greyed until Fuel knows the race length.
   - **✗ can't make it:** when even your leanest clean lap this session won't reach the flag, the target's row says so and how many laps short ("Target 2 · finish + 2 GWC · ✗ can't make it · 1.7 laps short").
   - Target numbers turn green when your last lap used no more than them, red when it used more.
 - **◎ TARGETS:** a pill on Fuel's header (on to start; the **Targets button** switch in the Targets card hides it) that opens a dock under the table, to change each target (**AUTO** · **STINT** · **FINISH** for Target 1, **GWC** for Target 2, with − / + for the laps) and this track's Spare laps while you drive. It closes by itself after 10 seconds. Your monitors only.
-- Fuel per lap comes from clean laps, remembered per car and track. Until you've done one, Fuel says it needs a clean lap.
+- Fuel per lap comes from clean laps, remembered per car and track: start, pit, caution, tow and outlier laps are left out, and the lap list says which. The **Last lap** row is your last clean lap. Until you've done one, Fuel says it needs a clean lap. After a caution, "until empty" and Fuel time left don't run long.
 
 ![The Fuel overlay](images/fuel.png)
 
@@ -200,7 +203,7 @@ Add it with **+ Add overlay → Pit stop**.
 ![The Track map with name tags](images/trackmap-name-tags.png)
 
 ### Side spotter
-Its own settings: which monitor each glow uses, width, strength, the two colours, pit road, the rejoin warning, and **Try it** to see the glow for 3 seconds.
+It glows in practice, warmup and races (heat races too) and stays dark in every qualifying session (open, lone and heat qualifying), so it doesn't distract on a hot lap. Its own settings: which monitor each glow uses, width, strength, the two colours, pit road, the rejoin warning, and **Try it** to see the glow for 3 seconds.
 
 ![The Side spotter's Where it glows card, with Try it](images/side-spotter.png)
 
@@ -208,7 +211,7 @@ Its own settings: which monitor each glow uses, width, strength, the two colours
 - Your live gap to a reference lap, big: **minus** and green when you're faster, **plus** when you're slower, with ▲ gaining or ▼ losing and a bar that grows as the gap does.
 - Pick the reference under **Reference laps**: **Best ever** (your fastest clean lap in this car at this track, recorded by the app), **Session best**, **Last lap**, or iRacing's optimal and best laps.
 - **Alt+Shift+D** steps through the references while you drive; **Off** hides Delta until the next press.
-- Only clean laps count towards Best ever (line to line, no pit road, no incidents). When a lap doesn't count, Delta says why.
+- Only clean laps count towards Best ever (line to line, no pit road, no incidents), and never from a replay. When a lap doesn't count, Delta says why.
 
 ### Sectors
 - Your lap in the track's sectors, coloured as on TV: **purple** is the fastest anyone in your class has done this session, **green** your best, **yellow** slower.
@@ -231,7 +234,7 @@ Its own settings: which monitor each glow uses, width, strength, the two colours
 New in 0.4.178 and not tried in a session yet, so tell 76SHARKY how it goes.
 - **At the top:** the whole event's time left: the running part plus every part still to come, with iRacing's short gaps between them (shown with "~" when it's an estimate). "Event over" after the last part.
 - **A row per part,** in iRacing's order: **done** (Done ✓, or hidden if you set **Finished parts: Hide**); **running**, with its time left in bold, the warning colour in its last 2 minutes, and a thin progress line; **to come**, with its length and when it starts ("in ~12:30"), as **Upcoming parts show** says.
-- **Races set by laps:** "Lap 12 / 30 · ~29:40" (the time worked out from the leader's laps), or the laps only (**Lap races show**). "Final lap" at the end.
+- **Races set by laps:** "Leader lap 12 / 30 · ~29:40" (the time worked out from the leader's usual pace), or the laps only (**Lap races show**). "Final lap" at the end.
 - **Clock row** (off to start): the time of day on track, your PC's clock, or both; 12 or 24 hour follows Windows unless you set it.
 - **Colours:** the theme's stripe sits under the event clock, and practice, qualifying, warmup, race and heat names each have their own colour (also on the Session chips); change them on the Session timer's page.
 - The same timers and clocks can go on Relative's and Standings' **header and footer bars** as Session chips.
@@ -355,6 +358,7 @@ For races **you host as an admin**. Your monitors only: they never show on strea
 - Buttons and questions stay at the overlay's text size, since you press them while driving; a long name goes onto two lines.
 - Each command is typed into iRacing's chat and sent for you (keyboard controls pause for a split second; your wheel buttons keep working). A chip says **Sent**, then **Done** when iRacing's data shows it, or **Not taken** if it didn't. Actions iRacing's data doesn't show (wave around, chat, caution laps, restart type, pit road, the grid timer) stay at **Sent**.
 - **The Race admin card** has a switch for each action, to show or hide it. A greyed button says why when you click it (for example "only under caution").
+- **While iRacing's replay plays,** race admin, the Woodpecker, Post lineup and the handicap race's chat lines pause (and so do pit clicks), so nothing is sent by mistake.
 - **For practice-night races** (handicap races and the Woodpecker), see section 12.
 
 ---
@@ -398,11 +402,11 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 - **Side by side** (Equal finish): drivers whose bests read the same to the tenth (1:39.65 and 1:39.61 both read 1:39.6) line up level, however many there are. They share one place number, a thin bracket runs down the left of their rows, and their gap to each other is 0.0.
 - **Columns:** the column names sit over the rows; the **Columns** card on the Lineup's page moves them and switches In line, #, Best, Target, Now and Do on or off.
 - **⚙ SETTINGS** at the top right of the Lineup opens all its settings inside the overlay; click it again to close. Each driver picks their own for now.
-- **Reverse races:** **Direction: Auto** works out which way the cars go round. If it gets it wrong, set **Forward** or **Reverse** in SETTINGS.
-- **For the host:** **⚑ ADMIN** on a row sends that driver to the back or leaves them out (**Bring back** undoes it). Only you see those changes until you press **Post lineup** (or **Alt+Shift+L**), which types the lineup into iRacing's chat. The **Handicap race panel** sits at the bottom of your Lineup (below).
+- **Reverse races:** **Direction: Auto** works out which way the cars go round, and turns the race round if the cars go the opposite way to the lineup. If it gets it wrong, set **Forward** or **Reverse** in SETTINGS. **Direction** is one setting shared by the Lineup, Lineup · my spot and the Handicap race: change it on one and all follow.
+- **For the host:** **⚑ ADMIN** on a row sends that driver to the back or leaves them out (**Bring back** undoes it). Only you see those changes until you press **Post lineup** (or **Alt+Shift+L**), which types the lineup, with the race's laps, into iRacing's chat. The **Handicap race panel** sits at the bottom of your Lineup (below).
 
 ### Handicap races (the host)
-- **Where:** the race panel sits under your Lineup while race admin is on, in practice sessions (and warmup); your monitors only, never on stream. (Before 0.4.186 it was on Standings' panel, which keeps the yellow, pit road, Clear all and the Woodpecker.) It's all ordinary chat, so you don't have to be an admin of the session.
+- **Where:** the race panel sits under your Lineup while race admin is on, in practice sessions (and warmup and testing); your monitors only, never on stream. (Before 0.4.186 it was on Standings' panel, which keeps the yellow, pit road, Clear all and the Woodpecker.) It's all ordinary chat, so you don't have to be an admin of the session.
 - **Hide during a handicap race** (Lineup setting) folds the rows away while a race runs; the race panel stays, so you can still cancel, restart or end it.
 - **Before a race:** **▶ Start race**, or **▶ Start only** (just Ready, Set, Go, with no lap counting); the length: a **Laps | Time** switch, then one stepper, **− 5 laps +** (or **− 5:00 +** in 30-second steps for a time race), with the length in the middle.
 - **Who's in:** every car stopped on track at Go, near the line or up to a quarter of a lap behind it.
@@ -429,7 +433,7 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 | An overlay is off-screen or on a monitor that's gone | An overlay from a missing monitor waits on the main one and goes back when that monitor returns. **Arrange** (Alt+Shift+B) shows where everything is. |
 | Overlays look tiny on a 4K or laptop screen | Switch on **Settings → App → Follow Windows scaling**: overlays are then drawn at that monitor's Windows scaling. |
 | They vanished when I left iRacing | As designed: they hide 8 s after the session ends. |
-| Clicking a tyre or pit icon does nothing | The overlay says why. In a replay, while spectating or out of the car, pit clicks can't change anything. If iRacing runs as administrator and the app doesn't: **Restart as administrator (pit clicks, race admin)** in the tray. Also check **Clickable tyres** is on; with **Click twice to change** on, the first click arms the tyre ("Click again"). |
+| Clicking a tyre or pit icon does nothing | The overlay says why. In a replay, while spectating or out of the car, pit clicks can't change anything (race admin pauses in a replay too). If iRacing runs as administrator and the app doesn't: **Restart as administrator (pit clicks, race admin)** in the tray. Also check **Clickable tyres** is on; with **Click twice to change** on, the first click arms the tyre ("Click again"). |
 | A hotkey does nothing | Another program has it. Pick another in **Settings → Hotkeys**. |
 | Text is hard to read | Raise the overlay's **Text size** or **Background**. |
 | A name is cut off | Raise **Name width** on that Relative or Standings. |
@@ -438,9 +442,9 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 | The Track map shows a plain line | That track's map isn't in your version yet; it comes in an update. |
 | An overlay in OBS is blank | Is the app running? Is "Shutdown source when not visible" off? In OBS, right-click the source → **Properties** → **Refresh cache of current page**. |
 | Nothing appears in iRacing's chat (race admin, handicap races) | Press **Admin typing test (!help)** in the Race admin card. If iRacing runs as administrator, restart the app as administrator. Chat lines only go from a live session, never from Simulate. |
-| "Handicap races run in practice sessions" | The race controls only work in practice and warmup. |
+| "Handicap races run in practice sessions" | The race controls only work in practice, warmup and testing. |
 | I can't find ▶ Start race | It's under your Lineup while race admin is on (add a Lineup on your monitors), or under Standings' **⚐ HANDICAP** button (switch on **Handicap button** in Standings' Race admin card). |
-| The Lineup is empty | Nobody is on track yet, or it isn't a practice session. |
+| The Lineup is empty | Nobody is on track yet, or it isn't a practice, warmup or testing session. |
 | The Lineup's gaps look backwards | Set **Direction** to Forward or Reverse in its ⚙ SETTINGS. |
 | The Woodpecker says "Not clearing" | You may not be an admin of the session, or that Quick Text Chat line isn't `!clearall$`. Use **Test once**. |
 | Race admin says "Not taken" | You may not be an admin of this session (the host has to promote you). Try **Admin typing test** in a session you host. |
