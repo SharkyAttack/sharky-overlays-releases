@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.218** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.220** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -117,7 +117,7 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 | **Inputs** | Pedal trace and bars, a wheel that turns with yours, gear, speed, pit limiter, tyre temperatures and wear, clickable tyres and pit icons, a pit box strip, a shift-lights strip. |
 | **Fuel** | Fuel and how many laps it lasts, race laps left, what to add at the next stop, the pit window, average / last / last 5 / last 10 rows, min / max, Target 1 and 2. |
 | **Fuel laps** | Fuel's recent-laps list as its own overlay. |
-| **Odometer** | This car, this session, or your whole time with the app, in km or mi. |
+| **Odometer** | Distance driven: this car's total, this session, since your stream started, or every car you've driven, in km or miles. |
 | **Track map** | The track with every car in its class colour, you highlighted, the cars ahead and behind ringed, sectors, PIT IN / PIT OUT, an optional wind dial and name tags. |
 | **Side spotter** | A soft glow from the outer edge of your left or right monitor while a car is beside you (another colour for two or more). Also on pit road, and a warning when you rejoin. |
 | **Delta** | Your live gap to a reference lap (your best, session best, last lap, iRacing's optimal…), green when faster. **Alt+Shift+D** steps through the references. |
@@ -221,7 +221,7 @@ Its own settings: which monitor each glow uses, width, strength, the two colours
 - 6 to 16 lights, or the **Bar** or **Flash** style.
 
 ### Odometer
-- How far you've driven, one meter per overlay: this car's total, this session's trip, or your whole time with the app, in km or mi.
+- How far you've driven, one meter per overlay: this car's total, this session, since your stream started, or every car you've driven (all your time with the app), in km or miles.
 - Want km and miles? **+ Add the same meter in miles** (or km) on its page puts a second Odometer just under this one.
 - Its distance is also a readout for Relative's and Standings' header and footer bars.
 
