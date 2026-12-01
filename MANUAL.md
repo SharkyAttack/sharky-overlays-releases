@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.212** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.218** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -42,7 +42,7 @@ Windows **Settings → Apps → Installed apps → SHARKY Overlays → Uninstall
 ### The app window
 The icon bar on the left has the places:
 - **Home:** is everything ready (iRacing, overlays, recording), a **Health** line ("✓ All good" or what's wrong, with a button that fixes it), this session's position, best lap, iRating change and incidents, quick buttons, recent sessions and a short set-up checklist.
-- **Overlays:** your monitors drawn to scale with every overlay on them, the **Looks**, one page per overlay with all its settings, and **+ Add overlay**.
+- **Overlays:** your monitors drawn to scale with every overlay on them, the **Themes**, one page per overlay with all its settings, and **+ Add overlay**.
 - **Stream:** only once you switch the stream tools on (section 8).
 - **Race data:** your sessions, fuel and distance, driver tags (section 7).
 - **Tools:** **Rig health**, **Self-test** and **VR** (sections 9 and 10).
@@ -75,29 +75,31 @@ Press **Alt+Shift+B**, click **✎ Arrange on monitors**, or click the round **p
 - **Back to default ×** (while arranging in a car with its own layout) deletes that car's layout.
 
 ### Windows display scaling
-On a monitor set above 100 % in Windows display settings (common on 4K and laptop screens), overlays are drawn at that scaling, so they look the same size as on a 100 % monitor. Your saved sizes don't change, and OBS pages aren't affected. Switch it off in **Settings → App → Follow Windows scaling** (on to start). Each overlay's Look card says the size it's drawn at on that monitor.
+On a monitor set above 100 % in Windows display settings (common on 4K and laptop screens), overlays are drawn at that scaling, so they look the same size as on a 100 % monitor. Your saved sizes don't change, and OBS pages aren't affected. Switch it off in **Settings → App → Follow Windows scaling** (on to start). Each overlay's Theme card says the size it's drawn at on that monitor.
 
 ### Units
 The **Units** button in the top bar (and the tray) sets **Metric**, **Imperial** or **Both** on every overlay at once. The first click on **Both** keeps your current unit as the big one; click Both again to swap them. Choosing Both on one overlay's page works the same way. A new install starts in **Imperial**; your own choice is always kept.
 
-### Looks
-Five looks; each overlay can have its own, or pick one and press **Use for all** on **Overlays → Looks**. New overlays start in **Worn Out Racers** (or, if all your overlays share another look, in that one); overlays you already have keep theirs.
+### Themes
+Seven themes; each overlay can have its own, or pick one and press **Use for all** on **Overlays → Themes**. New overlays start in **Worn Out Racers** (or, if all your overlays share another theme, in that one); overlays you already have keep theirs.
 
-| Look | Like |
+| Theme | Like |
 |---|---|
 | **Pit Wall** | A calm timing screen: dark graphite, white numbers, colour only where it means something. |
-| **SHARKY** | 76SHARKY's brand: soot panel, bone, blood red, lime and orange, a checker strip, the shark tooth. Choose its title font and checker size on the Looks page. |
+| **SHARKY** | 76SHARKY's brand: soot panel, bone, blood red, lime and orange, a checker strip, the shark tooth. Choose its title font and checker size on the Themes page. |
 | **SHARKY Bone** | The same on a bone (paper) panel. |
 | **Kerb** | A broadcast timing tower: every row its own capsule. |
 | **Worn Out Racers** (the one new overlays start in) | Navy glass with red, white and blue stripes. |
+| **ZachB Racing** | Zach B's charcoal, cream and orange, shaped like his logo: an orange band and a peach outline, pills round on the left. Inputs' wheel and your car on Track map show Zach's badge, and his sunglasses go on at the race's green flag. |
+| **ZachB Racing light** | The same on a light plate. Keep **Background** at 80 % or more so it reads over a dark track. |
 
-![The five looks on the Looks page](images/looks.png)
+![The themes on the Themes page](images/looks.png)
 
 ---
 
 ## 4. The overlays
 
-**Every overlay** has, on its page: its **Look**, **Text size** (60–160 %), **Width** and **Height**, **Background** (how see-through; text stays bright), **Units** (on overlays that show any), **Colours** (the look's, or any colour you pick) and **When it shows** (**Only while driving**: in the car on track; or **In & out of the car**: the garage and menus too). Hover any setting for help, or type in **Find a setting**. The page's preview sits over a background you pick (Tarmac, Sky or Grass):
+**Every overlay** has, on its page: its **Theme**, **Text size** (60–160 %), **Width** and **Height**, **Background** (how see-through; text stays bright), **Units** (on overlays that show any), **Colours** (the theme's, or any colour you pick) and **When it shows** (**Only while driving**: in the car on track; or **In & out of the car**: the garage and menus too). Hover any setting for help, or type in **Find a setting**. The page's preview sits over a background you pick (Tarmac, Sky or Grass):
 - **Preview** (beside the backgrounds) shows the overlay's other states with made-up data: for example Inputs on pit road or with the limiter off, Relative with a flag, Standings' and the Lineup's race admin views, the Lineup's ⚙ Settings and a race in progress.
 - **Practise with the buttons:** on Standings', the Lineup's, Inputs' and the Pit stop's pages, the preview's buttons work: race admin, the Woodpecker, the handicap race, the tyres, fuel and service. A **Would send** box beside it shows exactly what each click would send to iRacing, and nothing is sent. **↺ Reset preview** starts the sample over.
 - **Size:** Fit, 50, 75, 100 (real size) or 150 %, or drag the **↕ drag to resize** grip on the preview's bottom edge to make it bigger or smaller. Each overlay remembers its own; double-click the grip (or press **Home** on it) to go back, and **↑ / ↓** work too. It changes the preview only.
@@ -139,7 +141,7 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 ![Standings with two classes](images/standings.png)
 
 ### Inputs
-- **Wheel:** pick its shape: Round, GT, Formula, the shark tooth, the WOR shield, the **SHARKY mascot** (its head in a ring in the look's accent colour, with a gap at the top for straight ahead), or **Custom…**, a picture of your own wheel (PNG is best; WebP, JPG, BMP and GIF work). It turns with your steering, on your monitors and on stream. For your own picture, the **Your picture** card sets which way is straight ahead, whether it fills the circle, its size, the top mark, and where it turns (drag it in the preview). The picture stays on your PC.
+- **Wheel:** pick its shape: Round, GT, Formula, the shark tooth, the WOR shield, the **SHARKY mascot** (its head in a ring in the theme's accent colour, with a gap at the top for straight ahead), **ZachB badge** and **ZachB badge, no glasses** (in the ZachB themes the default wheel is the badge, with sunglasses off in practice, qualifying and warmup and on from the race's green flag; a wheel you pick yourself stays as you picked it), or **Custom…**, a picture of your own wheel (PNG is best; WebP, JPG, BMP and GIF work). Custom… takes a **Before the race** picture and an optional **Race** picture, which takes over at the race's green flag (the way Zach's sunglasses go on); remove the Race picture to go back to one. It turns with your steering, on your monitors and on stream. For your own pictures, the **Your picture** card (**Settings for** picks which one) sets which way is straight ahead, whether it fills the circle, its size, the top mark, and where it turns (drag it in the preview). The picture stays on your PC.
 - **Parts:** a new Inputs starts with every part on (weather, wind, trace, pedal bars, FFB bar, wheel, gear and speed, tyres, shift lights strip). Switch each on or off and change their order in the Parts card. With gear and speed off, the pit limiter moves under the wheel; with the wheel off too, it shows in the trace's corner.
 - **Pit limiter tag:** says **AUTO LIMITER** when iRacing's auto pit limiter is working for you (the app sees it come on by itself at pit road, or set **Auto pit limiter: I use it**; **Detect** is the start, **I don't** turns it off). Then **LIMITER OFF** waits a second on pit road before flashing; otherwise it flashes at once. iRacing only allows the auto limiter in Official sessions rated C and below and in test drives, so in a hosted session the tag says LIMITER.
 - **Tyres:** colour = heat against the car's tyre window, height = tread left. iRacing only measures them in your pit stall, so they show **AT THIS STOP**, then **LAST STOP** on track.
@@ -190,6 +192,7 @@ Add it with **+ Add overlay → Pit stop**.
 ### Track map
 - Maps for **every iRacing track** come with the app. If you ever drive a track without one, it shows a plain line and the map comes in an app update.
 - **Name tags** (Cars card, off to start): each driver's name follows their car (their league nickname if the session has one, otherwise a short name like "J. Smith"). Your car has none; where names would overlap, the ones further from you hide.
+- **Your car** (Cars card): **Theme default** (the shark tooth in SHARKY themes, the WOR shield in Worn Out Racers, Zach's badge in the ZachB themes, a dot elsewhere), **Dot**, **Shark tooth**, **WOR shield**, **ZachB badge**, your car's make logo, or **Custom…**: a picture of your own, cut to a circle and kept through updates, with an optional second **Race** picture that takes over at the race's green flag. A picture you pick stays when you change theme; only Theme default follows the theme.
 - Also: corner numbers and names, start-finish, sector colours, **PIT IN / PIT OUT**, the safety car, **Rotate**, a **Track thickness** slider and a **wind dial**.
 
 ![The Track map with name tags](images/trackmap-name-tags.png)
@@ -228,7 +231,7 @@ New in 0.4.178 and not tried in a session yet, so tell 76SHARKY how it goes.
 - **A row per part,** in iRacing's order: **done** (Done ✓, or hidden if you set **Finished parts: Hide**); **running**, with its time left in bold, the warning colour in its last 2 minutes, and a thin progress line; **to come**, with its length and when it starts ("in ~12:30"), as **Upcoming parts show** says.
 - **Races set by laps:** "Lap 12 / 30 · ~29:40" (the time worked out from the leader's laps), or the laps only (**Lap races show**). "Final lap" at the end.
 - **Clock row** (off to start): the time of day on track, your PC's clock, or both; 12 or 24 hour follows Windows unless you set it.
-- **Colours:** the look's stripe sits under the event clock, and practice, qualifying, warmup, race and heat names each have their own colour (also on the Session chips); change them on the Session timer's page.
+- **Colours:** the theme's stripe sits under the event clock, and practice, qualifying, warmup, race and heat names each have their own colour (also on the Session chips); change them on the Session timer's page.
 - The same timers and clocks can go on Relative's and Standings' **header and footer bars** as Session chips.
 
 ---
@@ -285,7 +288,7 @@ Off to start. Turn on **Settings → App → Stream tools** if you stream. You t
 2. In OBS, select your scene, then **Sources → + → Browser**, and name it.
 3. Paste the link into **URL**, and set **Width** and **Height** to the size shown beside the overlay.
 4. Leave **"Shutdown source when not visible"** off.
-5. Press OK. Change its stream look on the overlay's **On stream** tab; OBS picks it up by itself.
+5. Press OK. Change its stream theme on the overlay's **On stream** tab; OBS picks it up by itself.
 
 The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The app must be running while OBS is open.
 
@@ -339,7 +342,7 @@ For races **you host as an admin**. Your monitors only: they never show on strea
 - **Turn on:** on Standings' page, in the **Race admin** card, switch on **Admin button**. An **⚑ ADMIN** button appears on Standings' header (easy to spot even while off): click it, press **Alt+Shift+A**, or use the tray to turn the tools on and off. They switch off by themselves when you leave the event.
 - **First, test it:** in a session you host, press **Admin typing test (!help)** in the same card. If iRacing shows its help in chat, the app's typing reaches iRacing.
 - **Each driver's row,** while admin is on, starts with two buttons before the name: **⚑ ADMIN** opens their menu beside it (or right-click the row), and **CLEAR** clears that driver's penalty (dimmed when they have none). You can move both in Standings' **Column order**.
-- **The menu:** Drive-through, Clear penalty, End of line, Wave by, Mute / Allow chat. **Disqualify** and **Remove from session** start switched off; turn them on in the **Race admin** card if you want them (they ask first).
+- **The menu:** Drive-through, Clear penalty, End of line, **Wave around** (always there; greyed outside a caution, and a click then says "Only under a caution"), Mute / Allow chat. **Disqualify** and **Remove from session** start switched off; turn them on in the **Race admin** card if you want them (they ask first).
 
 ![The race admin driver menu](images/race-admin-menu.png)
 
@@ -348,7 +351,7 @@ For races **you host as an admin**. Your monitors only: they never show on strea
 ![The race control panel under Standings](images/race-admin-panel.png)
 
 - Buttons and questions stay at the overlay's text size, since you press them while driving; a long name goes onto two lines.
-- Each command is typed into iRacing's chat and sent for you (keyboard controls pause for a split second; your wheel buttons keep working). A chip says **Sent**, then **Done** when iRacing's data shows it, or **Not taken** if it didn't. Actions iRacing's data doesn't show (wave by, chat, caution laps, restart type, pit road, the grid timer) stay at **Sent**.
+- Each command is typed into iRacing's chat and sent for you (keyboard controls pause for a split second; your wheel buttons keep working). A chip says **Sent**, then **Done** when iRacing's data shows it, or **Not taken** if it didn't. Actions iRacing's data doesn't show (wave around, chat, caution laps, restart type, pit road, the grid timer) stay at **Sent**.
 - **The Race admin card** has a switch for each action, to show or hide it. A greyed button says why when you click it (for example "only under caution").
 - **For practice-night races** (handicap races and the Woodpecker), see section 12.
 
