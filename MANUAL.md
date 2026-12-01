@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.220** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.227** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -59,7 +59,8 @@ The **top bar** has the Layout picker, the Car picker, **▶ Simulate**, **✎ A
 ### Arrange
 Press **Alt+Shift+B**, click **✎ Arrange on monitors**, or click the round **pencil** button on your main monitor.
 - Every overlay shows with a dashed yellow frame, with made-up numbers if iRacing is off.
-- **Drag** to move (it snaps to monitor edges and other overlays). Drag the **right edge**, **bottom edge** or **corner** to resize; the text grows or shrinks to fit.
+- **Drag** to move (it snaps to monitor edges and other overlays). Drag the **right edge**, **bottom edge** or **corner** to resize; the overlay redraws as you drag. Standings fits the box you drag and never grows past it when you let go: its width sets the text size, and when the box is too short it follows Standings' **When everyone doesn't fit** setting (with **Shrink text first**, the text steps down before whole rows go; with **Cut other classes**, rows go straight away). Your row always shows.
+- **Side spotter:** each glow has a grip on its inner edge: drag it to set the width (10–60 % of the monitor, in 1 % steps, both glows together). The glow stays full height on the screen's edge; drag its middle to move it to another monitor.
 - **×** removes an overlay. The bar at the top has **Undo**, **Redo**, **Revert** (back to how it was when you started) and **Done**. Every change is saved straight away.
 - You arrange with the mouse only, so iRacing keeps the keyboard.
 - Finish with **✓ Done** (beside the pencil), Alt+Shift+B again, or the tray.
@@ -133,10 +134,11 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 
 ![Relative](images/relative.png)
 
-- **Columns:** pick a preset (Full, Compact) or switch any column on or off yourself, then drag them into any order in **Column order**.
+- **Columns:** pick a preset (Full, Compact) or switch any column on or off yourself (a new Standings starts on **Custom**, with the same columns as Full; an existing one keeps its preset), then drag them into any order in **Column order**, which starts open on every overlay page that has it.
 - **Header and footer bars:** up to 4 small readouts each (laps, time left, position, SOF, incidents, fuel, **Laps left**, **Fuel time left** and **Spare at flag** on your fuel, brake bias, track and air temperature…). The **Session** chips (0.4.178) are Event left, the running part (labelled QUALIFY, RACE…), Practice, Qualify, Warmup, Race, and the track and PC clocks. **Water temp** and **Oil temp** turn yellow near the car's limit and red when iRacing warns. The **flag banner** shows the current flag above the overlay.
 - **Standings → Show:** every driver, or just the top and the cars around you. When everyone doesn't fit, the text shrinks first, then other classes fold up; your row always shows.
 - **Race positions** (Settings): **Live** follows the cars on track; **iRacing's official** changes only at the line.
+- **Int and Gap outside a race:** in practice, qualifying, warmup and testing they show the best-lap difference ("0.432"), or "—" for a driver without a timed lap, and laps behind shows "—". In a race they work as before ("1L").
 
 ![Standings with two classes](images/standings.png)
 
@@ -400,7 +402,7 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 - **For the host:** **⚑ ADMIN** on a row sends that driver to the back or leaves them out (**Bring back** undoes it). Only you see those changes until you press **Post lineup** (or **Alt+Shift+L**), which types the lineup into iRacing's chat. The **Handicap race panel** sits at the bottom of your Lineup (below).
 
 ### Handicap races (the host)
-- **Where:** the race panel sits under your Lineup while race admin is on, in practice sessions (and warm-up); your monitors only, never on stream. (Before 0.4.186 it was on Standings' panel, which keeps the yellow, pit road, Clear all and the Woodpecker.) It's all ordinary chat, so you don't have to be an admin of the session.
+- **Where:** the race panel sits under your Lineup while race admin is on, in practice sessions (and warmup); your monitors only, never on stream. (Before 0.4.186 it was on Standings' panel, which keeps the yellow, pit road, Clear all and the Woodpecker.) It's all ordinary chat, so you don't have to be an admin of the session.
 - **Hide during a handicap race** (Lineup setting) folds the rows away while a race runs; the race panel stays, so you can still cancel, restart or end it.
 - **Before a race:** **▶ Start race**, or **▶ Start only** (just Ready, Set, Go, with no lap counting); the length: a **Laps | Time** switch, then one stepper, **− 5 laps +** (or **− 5:00 +** in 30-second steps for a time race), with the length in the middle.
 - **Who's in:** every car stopped on track at Go, near the line or up to a quarter of a lap behind it.
@@ -436,7 +438,7 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 | The Track map shows a plain line | That track's map isn't in your version yet; it comes in an update. |
 | An overlay in OBS is blank | Is the app running? Is "Shutdown source when not visible" off? In OBS, right-click the source → **Properties** → **Refresh cache of current page**. |
 | Nothing appears in iRacing's chat (race admin, handicap races) | Press **Admin typing test (!help)** in the Race admin card. If iRacing runs as administrator, restart the app as administrator. Chat lines only go from a live session, never from Simulate. |
-| "Handicap races run in practice sessions" | The race controls only work in practice and warm-up. |
+| "Handicap races run in practice sessions" | The race controls only work in practice and warmup. |
 | I can't find ▶ Start race | It's under your Lineup while race admin is on (add a Lineup on your monitors), or under Standings' **⚐ HANDICAP** button (switch on **Handicap button** in Standings' Race admin card). |
 | The Lineup is empty | Nobody is on track yet, or it isn't a practice session. |
 | The Lineup's gaps look backwards | Set **Direction** to Forward or Reverse in its ⚙ SETTINGS. |
