@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.243** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.246** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -42,7 +42,7 @@ Windows **Settings → Apps → Installed apps → SHARKY Overlays → Uninstall
 ### The app window
 The icon bar on the left has the places:
 - **Home:** is everything ready (iRacing, overlays, recording), a **Health** line ("✓ All good" or what's wrong, with a button that fixes it), this session's position, best lap, iRating change and incidents, quick buttons, recent sessions and a short set-up checklist.
-- **Overlays:** your monitors drawn to scale with every overlay on them, the **Themes**, one page per overlay with all its settings, and **+ Add overlay**.
+- **Overlays:** your monitors drawn to scale with every overlay on them, the **Themes**, one page per overlay with all its settings, and **+ Add overlay**. The **eye** on each overlay's row in the list turns that overlay off on your monitors (and in VR and Arrange) without removing it: it stops completely, its settings are kept, and its OBS page keeps working if OBS has it open. Off rows are dimmed, and the overlay page's switch reads **Shown** or **Off**. Click it again to turn it back on.
 - **Stream:** only once you switch the stream tools on (section 8).
 - **Race data:** your sessions, fuel and distance, driver tags (section 7).
 - **Tools:** **Rig health**, **Self-test** and **VR** (sections 9 and 10).
@@ -285,17 +285,19 @@ Off to start. Turn on **Settings → App → Stream tools** if you stream. You t
 
 ![Settings, App, Stream tools](images/stream-tools-switch.png)
 
-- an **On stream** tab on each overlay: its stream version, the same as your monitors unless you change something (a setting that differs shows "≠ monitors"), and its **OBS link** and size;
+- an **On stream** tab on each overlay. It starts with **Use on stream**: off, the app does no work for that overlay's OBS page, which stays blank; on, it draws it. Overlays you had before 0.4.245 start on, new ones off, and copying the overlay's OBS link turns it on. A broadcast mark in **Your overlays** shows which are on (overlays without a stream page, such as the Side spotter, have no On stream tab and never show one). Below it: the stream version, the same as your monitors unless you change something (a setting that differs shows "≠ monitors"), and its **OBS link** and size;
 - the **Stream** place, with **Status** (every overlay's link, **Copy all OBS links**), **Crew** and the **OBS check**.
 
 **Adding an overlay to your own OBS scene:**
-1. In **Stream → OBS check**, press **Copy link** on the overlay.
+1. In **Stream → OBS check**, press **Copy link** on the overlay (this also turns on its **Use on stream**).
 2. In OBS, select your scene, then **Sources → + → Browser**, and name it.
 3. Paste the link into **URL**, and set **Width** and **Height** to the size shown beside the overlay.
 4. Leave **"Shutdown source when not visible"** off.
 5. Press OK. Change its stream theme on the overlay's **On stream** tab; OBS picks it up by itself.
 
 The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The app must be running while OBS is open.
+
+**Links copied before 0.4.245** (or typed by hand) don't name their overlay, so they keep running whatever **Use on stream** says. Copy the link again and paste it into the OBS source to let the switch control it.
 
 ![Stream, OBS check](images/obs-check.png)
 
@@ -356,9 +358,10 @@ For races **you host as an admin**. Your monitors only: they never show on strea
 ![The race control panel under Standings](images/race-admin-panel.png)
 
 - Buttons and questions stay at the overlay's text size, since you press them while driving; a long name goes onto two lines.
-- Each command is typed into iRacing's chat and sent for you (keyboard controls pause for a split second; your wheel buttons keep working). A chip says **Sent**, then **Done** when iRacing's data shows it, or **Not taken** if it didn't. Actions iRacing's data doesn't show (wave around, chat, caution laps, restart type, pit road, the grid timer) stay at **Sent**.
+- Each command is typed into iRacing's chat and sent for you (your wheel buttons keep working; for about 0.2 s per line, keys you press are held back. Holding Ctrl, Shift or Alt, for example a push-to-talk key, no longer spoils the line: the held key is let go and pressed again, so voice chat may cut for an instant).
+- **In or out of the car:** race admin, CLEAR, the Woodpecker, the handicap race and Post lineup work in the car, in the garage, while watching another car and while rewinding the live replay. Pit clicks still need you in the car. A chip says **Sent**, then **Done** when iRacing's data shows it, or **Not taken** if it didn't. Actions iRacing's data doesn't show (wave around, chat, caution laps, restart type, pit road, the grid timer) stay at **Sent**.
 - **The Race admin card** has a switch for each action, to show or hide it. A greyed button says why when you click it (for example "only under caution").
-- **While iRacing's replay plays,** race admin, the Woodpecker, Post lineup and the handicap race's chat lines pause (and so do pit clicks), so nothing is sent by mistake.
+- **Watching a saved replay file, a recording or Simulate,** race admin, the Woodpecker, Post lineup and the handicap race's chat lines pause (and so do pit clicks), so nothing is sent by mistake.
 - **For practice-night races** (handicap races and the Woodpecker), see section 12.
 
 ---
@@ -373,16 +376,16 @@ New in 0.4.172–0.4.174, with the Lineup's second round in 0.4.186. The Woodpec
 Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker needs race admin on (section 11); a handicap race runs from the Lineup's panel with race admin on, or from Standings' **⚐ HANDICAP** button with it off, since the countdown is ordinary chat.
 
 ### A race night in short
-1. Everyone sets a lap time, then drives to the grid and stops behind the start line in the order the Lineup shows, at the gap it shows.
-2. The host presses **▶ Start race** on the race panel under their Lineup (or **Alt+Shift+G**). The app types the countdown into iRacing's chat: *Worn Out Racers*, *Race about to begin*, *Ready*, *Set*, then *Go* after a random wait (2 to 3 seconds) that nobody knows, the host included.
+1. Everyone sets a lap time, then drives to the grid and stops behind the start line in the order the Lineup shows, at the gap it shows. The Lineup shows the whole lobby, so the host can read the order out (or post it) before anyone leaves the pits.
+2. The host presses **▶ Start race** on the race panel under their Lineup (or **Alt+Shift+G**). The app types the countdown into iRacing's chat, one line at a time: to start, *++Worn Out Racers++* twice, *--- Ready ---* twice, *--- Set ---* twice, then, after a random wait nobody knows (the host included), *+++ Go +++* and *+++ GO +++*. The race starts on the first Go.
 3. The app follows the race in chat: "4 laps to go" … "Final lap!", then "Winner at the line" the moment the winner crosses.
 4. The results go into chat and are saved in **Race data → Handicap races**.
 5. Everyone resets, drives out and lines up again. The Lineup has already moved anyone who set a new best.
 
 ### Set up once
 - **Everyone:** **Add Overlay → Lineup** (the full list) and/or **Lineup · my spot** (just your own place).
-- **The host:** turn on race admin (section 11): with **Admin button** on, an **⚑ ADMIN** button shows on Standings' header and on the Lineup's, beside ⚙ SETTINGS; either one turns race admin on for the whole app. Add a **Lineup** on your own monitors too: the handicap race controls are under it. In the **Race admin** card, the **Handicap race** and **The Woodpecker** switches are on to start with. Standings' page has a **Handicap race** card with every setting (length, the countdown's words and waits, chat calls, jump-start warnings, direction); the defaults match how the group already runs it.
-- **Or use Standings' ⚐ HANDICAP button** (Standings' page → Race admin → **Handicap button**; off to start, never on stream): it opens the same race controls under Standings, separate from ADMIN, and works with race admin off, since the countdown and lap calls are ordinary chat. **Settings ▾** in that panel changes the length, the Set → Go wait, the chat calls, the jump start warning, the results line and the Lineup's spacing with clicks.
+- **The host:** turn on race admin (section 11): with **Admin button** on, an **⚑ ADMIN** button shows on Standings' header and on the Lineup's, beside ⚙ SETTINGS; either one turns race admin on for the whole app. Add a **Lineup** on your own monitors too: the handicap race controls are under it. In the **Race admin** card, the **Handicap race** and **The Woodpecker** switches are on to start with. The race's settings are on the **Lineup's** page, after the Lineup's own cards: a **Handicap race** card (length, the random Set → Go wait, chat calls, the time-left calls, winner and results, jump-start warnings, how long to wait for the rest) and a **Countdown** card, which **Edit messages in the app…** opens. They're one set for the whole layout, and **Direction** is in the Lineup's own settings. Standings' page links there ("Handicap race settings: on the Lineup's page →"). With no Lineup in the layout, races use the saved or default settings, and Standings' Race admin card offers **Add Lineup** (it adds a Lineup on your main monitor and opens its page) to edit the chat lines and countdown. The defaults match how the group already runs it.
+- **Or use Standings' ⚐ HANDICAP button** (Standings' page → Race admin → **Handicap button**; off to start, never on stream): it opens the same race controls under Standings, separate from ADMIN, and works with race admin off, since the countdown and lap calls are ordinary chat. **Settings ▾** in that panel changes the length, the Set → Go wait, the chat calls, the jump start warning, the results line and the Lineup's spacing with clicks; they're the same settings as the cards on the Lineup's page.
 
 ![Standings' HANDICAP panel](images/handicap-panel.png)
 
@@ -397,8 +400,8 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 ![The Lineup overlay](images/lineup.png)
 
 - **NEW −0.214** after a name: that driver set a new best in the last race, 0.214 s quicker (**NEW** alone is a first timed lap). **▲2**: they just moved up two places.
-- Drivers in the pits or not in the session are hidden until they drive out; drivers with no lap time go to the back.
-- **Spacing:** **Fixed gap** (everyone leaves 0.5 s) or **Equal finish**: 0.5 s further back for every 0.1 s you're faster per lap, counting whole tenths of each best and rounding every gap to the nearest 0.5 s (2.3 → 2.5), between a **Minimum gap** (0.5 s) and a **Biggest gap** (3.0 s). **Scale gaps with lap count** adjusts it for races longer or shorter than 5 laps.
+- **The whole lobby shows,** in one numbered planned order, so the host can read the grid out while everyone is still in the pits. Drivers in the pits or garage are dimmed with **PIT** or **GARAGE** and keep their place; cars already out leave room for them ("1.0 s · room for #12"). Drivers sent to the back are listed under **back:**, and drivers with no lap time go to the back. **Post lineup** posts the whole order.
+- **Spacing:** **Fixed gap** (everyone leaves 0.5 s) or **Equal finish**: 0.5 s further back for every 0.1 s you're faster per lap, counting whole tenths of each best and rounding every gap to the nearest 0.5 s (2.3 → 2.5), between a **Minimum gap** (0.5 s) and a **Biggest gap** (3.0 s). Equal finish always spaces the cars as a 5-lap race, whatever the race's length (the header says "as 5 laps").
 - **Side by side** (Equal finish): drivers whose bests read the same to the tenth (1:39.65 and 1:39.61 both read 1:39.6) line up level, however many there are. They share one place number, a thin bracket runs down the left of their rows, and their gap to each other is 0.0.
 - **Columns:** the column names sit over the rows; the **Columns** card on the Lineup's page moves them and switches In line, #, Best, Target, Now and Do on or off.
 - **⚙ SETTINGS** at the top right of the Lineup opens all its settings inside the overlay; click it again to close. Each driver picks their own for now.
@@ -407,11 +410,12 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 
 ### Handicap races (the host)
 - **Where:** the race panel sits under your Lineup while race admin is on, in practice sessions (and warmup and testing); your monitors only, never on stream. (Before 0.4.186 it was on Standings' panel, which keeps the yellow, pit road, Clear all and the Woodpecker.) It's all ordinary chat, so you don't have to be an admin of the session.
+- **The countdown is yours to write,** in the **Countdown** card on the **Lineup** overlay's page (one countdown for the whole layout; with no Lineup, a race uses the saved or default countdown): the lines before Go and the Go lines, each sent on its own with its own wait (250 to 2000 ms, 1000 to start; **Set every wait to** sets them all), the random wait before the first Go, and quick fills for "++Worn Out Racers++" or "++ Racers ++".
 - **Hide during a handicap race** (Lineup setting) folds the rows away while a race runs; the race panel stays, so you can still cancel, restart or end it.
-- **Before a race:** **▶ Start race**, or **▶ Start only** (just Ready, Set, Go, with no lap counting); the length: a **Laps | Time** switch, then one stepper, **− 5 laps +** (or **− 5:00 +** in 30-second steps for a time race), with the length in the middle.
-- **Who's in:** every car stopped on track at Go, near the line or up to a quarter of a lap behind it.
+- **Before a race:** **▶ Start race**, or **▶ Start only** (the countdown with no lap counting; it can skip the first few lines); the length: a **Laps | Time** switch, then one stepper, **− 5 laps +** (or **− 5:00 +** in 30-second steps for a time race), with the length in the middle. In a time race the chat says the time left every 30 s to start (15 s, 1 min or Off, in the Handicap race settings), every 15 s in the last minute and at 0:10; when the time is up, the winner is the leader at their next crossing, and a lapped car crossing first just counts a lap.
+- **Who's in:** everyone on the Lineup who isn't left out, wherever their car is at Go. A car that starts from the pits or garage counts from its first crossing on track, and is **DNS** if it never crosses before the winner finishes.
 - **Laps count from the line:** the car on the line starts at Go, everyone behind starts at their first crossing, and everyone finishes at the same line, so the gaps stay in the race. The first one there wins ("photo finish" if the second car was under 0.1 s behind). Everyone else finishes at their next crossing. Works in reverse too.
-- **Out of the race:** driving onto pit road, or disappearing (towed, reset, left) for more than 3 s.
+- **Out of the race** (only cars that were on track; a car starting from the pits or garage is in from its first crossing): driving onto pit road, or disappearing (towed, reset, left) for more than 3 s.
 - **Jump starts:** a car that moves before Go is named in chat right after Go. It's only a warning, and it can miss a very small jump.
 - **While it runs:** **Cancel** during the countdown; **Restart…** and **Cancel race…** during the race (both ask first); **End now** after the winner; **▶ Start again** for 30 s afterwards. The race ends when everyone's in, or 60 s after the winner.
 - **Saved:** **Race data → Handicap races** lists every race: each car's lineup place, finish, time behind the winner, laps, and jump starts.
@@ -419,7 +423,7 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 ### The Woodpecker (the host)
 - **What it does:** clears every driver's penalties every 0.3 s until you turn it off, by firing your `!clearall$` chat macro. It never types, so your keyboard and iRacing's chat box are left alone. You **must be an admin of the session** for iRacing to accept it.
 - **Test once** first (Race admin card, in a session you host): it fires the macro a single time and says "Cleared", "Not taken" (are you an admin, is it the right line?), or "Nothing to clear" if nobody had a penalty.
-- **Turn it on** with **The Woodpecker** on the panel; it asks first. While it runs, the button glows with the time running, and a dot shows beside ADMIN and on the tray icon.
+- **Turn it on** with **The Woodpecker** on Standings' race control panel, or at the right end of the **Lineup's** race panel (with ADMIN on). It's the same Woodpecker in both places: on in one is on in both, with the same chat line and interval. Turning it on asks first; turning it off never asks. While it runs, the button glows with the time running, and a dot shows beside ADMIN and on the tray icon.
 - **Turn it off:** click the button again, or **Turn off the Woodpecker** in the tray. With admin off, the **WOODPECKER ON** chip beside ADMIN turns it off.
 - **It stops by itself** when the session ends, you leave or iRacing closes. **Woodpecker every** (0.3–5.0 s) slows it down if the chat gets busy.
 
@@ -433,14 +437,14 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 | An overlay is off-screen or on a monitor that's gone | An overlay from a missing monitor waits on the main one and goes back when that monitor returns. **Arrange** (Alt+Shift+B) shows where everything is. |
 | Overlays look tiny on a 4K or laptop screen | Switch on **Settings → App → Follow Windows scaling**: overlays are then drawn at that monitor's Windows scaling. |
 | They vanished when I left iRacing | As designed: they hide 8 s after the session ends. |
-| Clicking a tyre or pit icon does nothing | The overlay says why. In a replay, while spectating or out of the car, pit clicks can't change anything (race admin pauses in a replay too). If iRacing runs as administrator and the app doesn't: **Restart as administrator (pit clicks, race admin)** in the tray. Also check **Clickable tyres** is on; with **Click twice to change** on, the first click arms the tyre ("Click again"). |
+| Clicking a tyre or pit icon does nothing | The overlay says why. Out of the car (garage, spectating, a replay), pit clicks can't change anything; race admin still works there, except in a saved replay file, a recording or Simulate. If iRacing runs as administrator and the app doesn't: **Restart as administrator (pit clicks, race admin)** in the tray. Also check **Clickable tyres** is on; with **Click twice to change** on, the first click arms the tyre ("Click again"). |
 | A hotkey does nothing | Another program has it. Pick another in **Settings → Hotkeys**. |
 | Text is hard to read | Raise the overlay's **Text size** or **Background**. |
 | A name is cut off | Raise **Name width** on that Relative or Standings. |
 | Fuel says it needs a clean lap | Drive one full lap without touching pit road. |
 | The pit box strip's exit is dashed | First time on this track's pit road: it learns entry and exit as you drive through. |
 | The Track map shows a plain line | That track's map isn't in your version yet; it comes in an update. |
-| An overlay in OBS is blank | Is the app running? Is "Shutdown source when not visible" off? In OBS, right-click the source → **Properties** → **Refresh cache of current page**. |
+| An overlay in OBS is blank | Is its **Use on stream** on (the overlay's On stream tab)? Is the app running? Is "Shutdown source when not visible" off? In OBS, right-click the source → **Properties** → **Refresh cache of current page**. |
 | Nothing appears in iRacing's chat (race admin, handicap races) | Press **Admin typing test (!help)** in the Race admin card. If iRacing runs as administrator, restart the app as administrator. Chat lines only go from a live session, never from Simulate. |
 | "Handicap races run in practice sessions" | The race controls only work in practice, warmup and testing. |
 | I can't find ▶ Start race | It's under your Lineup while race admin is on (add a Lineup on your monitors), or under Standings' **⚐ HANDICAP** button (switch on **Handicap button** in Standings' Race admin card). |
