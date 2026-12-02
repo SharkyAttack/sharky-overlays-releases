@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.249** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.251** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -126,6 +126,7 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 | **Shift lights** | Lights that fill with the revs, from each car's own shift points. |
 | **Pit stop** | Pick tyres, fuel and service for your next stop without leaving iRacing. |
 | **Session timer** | The whole event's time left, then each part (practice, qualifying, warmup, race): done, running with its time left, or still to come. |
+| **Data** | Up to 10 of the bar readouts in a column (series, car, setup, track, fuel, laps, temperatures…), under your own title. |
 | **Lineup** and **Lineup · my spot** | For handicap races in a practice session: who lines up where, and how big each gap should be (section 12). |
 
 ![Delta, Sectors and Shift lights](images/delta-sectors-shift.png)
@@ -135,8 +136,8 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 ![Relative](images/relative.png)
 
 - **Columns:** pick a preset (Full, Compact) or switch any column on or off yourself (a new Standings starts on **Custom**, with the same columns as Full; an existing one keeps its preset), then drag them into any order in **Column order**, which starts open on every overlay page that has it.
-- **Header and footer bars:** up to 4 small readouts each (laps, time left, position, SOF, incidents, fuel, **Laps left**, **Fuel time left**, **Spare at flag**, **Per lap** and **To add** on your fuel, which match the Fuel overlay exactly (To add is Fuel's Add at next stop: "Full tank" or "No stop" included; laps of fuel always round down, so 4.96 reads 4.9), brake bias, track and air temperature…). **Series** shows the series and session ("SERIES · FIA F4 Fixed · Race"): official series are named from a list that comes with the app (this season's series, refreshed each season); hosted sessions and test drives show just the session ("SESSION · Practice"); long names use a short form, then are cut with "…". **Setup** (your monitors only, never on stream) shows your setup file's name without folder or .sto, with "*" when it's changed since loading ("SETUP · GT3 Spa Q*"). In the **Header bar** and **Footer bar** cards, hover a readout in a slot's list (or the slot itself) to see what it shows. The **Session** chips (0.4.178) are Event left, the running part (labelled QUALIFY, RACE…), Practice, Qualify, Warmup, Race, and the track and PC clocks. **Water temp** and **Oil temp** turn yellow near the car's limit and red when iRacing warns. The **flag banner** shows the current flag above the overlay.
-- **Standings → Show:** every driver, or just the top and the cars around you. It lists everyone who has been in the session: drivers not out on track are dimmed, and the Track column says where they are (**Pit road**, **In stall**, **To pits**, **Off track** or **Garage**; after a race, **Left** for a driver the results mark as disconnected; live, iRacing shows a driver who left the same as one in the garage). When everyone doesn't fit, drivers who aren't out go first, then the text shrinks, then other classes fold up; your row always shows.
+- **Header and footer bars:** up to 4 small readouts each (laps, time left, position, SOF, incidents, fuel, **Laps left**, **Fuel time left**, **Spare at flag**, **Per lap** and **To add** on your fuel, which match the Fuel overlay exactly (To add is Fuel's Add at next stop: "Full tank" or "No stop" included; laps of fuel always round down, so 4.96 reads 4.9), brake bias, **Track temp** and air temperature…). **Series** shows the series and session ("SERIES · FIA F4 Fixed · Race"): official series are named from a list that comes with the app (this season's series, refreshed each season); hosted sessions and test drives show just the session ("SESSION · Practice"); long names use a short form, then are cut with "…". **Setup** (your monitors only, never on stream) shows your setup file's name without folder or .sto, with "*" when it's changed since loading ("SETUP · GT3 Spa Q*"). **Car** (in Car controls) shows your car's short name ("911 GT3 R"). The **Track** group has **Track name** (TRACK), **Track layout** (LAYOUT) and **Track and layout** ("Spa · Grand Prix"). In the **Header bar** and **Footer bar** cards, hover a readout in a slot's list (or the slot itself) to see what it shows. The **Session** chips (0.4.178) are Event left, the running part (labelled QUALIFY, RACE…), Practice, Qualify, Warmup, Race, and the track and PC clocks. **Water temp** and **Oil temp** turn yellow near the car's limit and red when iRacing warns. The **flag banner** shows the current flag above the overlay.
+- **Standings → Show:** every driver, or just the top and the cars around you: **Top of my class**, **Cars around me** and **Top of other classes** each go up to 30, or **All**. With other classes on All, **Fit other classes: Auto** still shrinks them when the room runs out; on **Fixed**, All shows every car. It lists everyone who has been in the session: drivers not out on track are dimmed, and the Track column says where they are (**Pit road**, **In stall**, **To pits**, **Off track** or **Garage**; after a race, **Left** for a driver the results mark as disconnected; live, iRacing shows a driver who left the same as one in the garage). When everyone doesn't fit, drivers who aren't out go first, then the text shrinks, then other classes fold up; your row always shows.
 - **Race positions** (Settings): **Live** follows the cars on track; **iRacing's official** changes only at the line.
 - **Start** and **Places +/−** count in your class: Start is your class place at the green flag (before it, iRacing's grid), and Places +/− is how many places you've gained or lost in class since. Classes show in one order everywhere, fastest first. A gap the app can't measure shows "—".
 - **Int and Gap outside a race:** in practice, qualifying, warmup and testing they show the best-lap difference ("0.432"), or "—" for a driver without a timed lap, and laps behind shows "—". In a race they work as before ("1L").
@@ -239,6 +240,13 @@ New in 0.4.178 and not tried in a session yet, so tell 76SHARKY how it goes.
 - **Clock row** (off to start): the time of day on track, your PC's clock, or both; 12 or 24 hour follows Windows unless you set it.
 - **Colours:** the theme's stripe sits under the event clock, and practice, qualifying, warmup, race and heat names each have their own colour (also on the Session chips); change them on the Session timer's page.
 - The same timers and clocks can go on Relative's and Standings' **header and footer bars** as Session chips.
+
+### Data
+New, and not tried in a session yet, so tell 76SHARKY how it goes.
+- **Your pick of readouts in a column:** 1 to 10 of the same readouts as Relative's and Standings' header and footer bars, chosen in the **Chips** card. A new Data overlay starts with **Series**, **Car** and **Setup**.
+- **Show labels** (on to start) puts each readout's name with its value; off shows just the values.
+- **Title text** (Theme card, up to 32 characters) names it everywhere in the app, Your overlays included. Add as many Data overlays as you like, each with its own title.
+- **On stream** the Setup readout is left out, as on the bars.
 
 ---
 
