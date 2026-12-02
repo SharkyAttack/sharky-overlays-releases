@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.246** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.247** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -136,7 +136,7 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 
 - **Columns:** pick a preset (Full, Compact) or switch any column on or off yourself (a new Standings starts on **Custom**, with the same columns as Full; an existing one keeps its preset), then drag them into any order in **Column order**, which starts open on every overlay page that has it.
 - **Header and footer bars:** up to 4 small readouts each (laps, time left, position, SOF, incidents, fuel, **Laps left**, **Fuel time left**, **Spare at flag**, **Per lap** and **To add** on your fuel, which match the Fuel overlay exactly (To add is Fuel's Add at next stop: "Full tank" or "No stop" included; laps of fuel always round down, so 4.96 reads 4.9), brake bias, track and air temperature…). In the **Header bar** and **Footer bar** cards, hover a readout in a slot's list (or the slot itself) to see what it shows. The **Session** chips (0.4.178) are Event left, the running part (labelled QUALIFY, RACE…), Practice, Qualify, Warmup, Race, and the track and PC clocks. **Water temp** and **Oil temp** turn yellow near the car's limit and red when iRacing warns. The **flag banner** shows the current flag above the overlay.
-- **Standings → Show:** every driver, or just the top and the cars around you. When everyone doesn't fit, the text shrinks first, then other classes fold up; your row always shows.
+- **Standings → Show:** every driver, or just the top and the cars around you. It lists everyone who has been in the session: drivers not out on track are dimmed, and the Track column says where they are (**Pit road**, **In stall**, **To pits**, **Off track** or **Garage**; after a race, **Left** for a driver the results mark as disconnected; live, iRacing shows a driver who left the same as one in the garage). When everyone doesn't fit, drivers who aren't out go first, then the text shrinks, then other classes fold up; your row always shows.
 - **Race positions** (Settings): **Live** follows the cars on track; **iRacing's official** changes only at the line.
 - **Start** and **Places +/−** count in your class: Start is your class place at the green flag (before it, iRacing's grid), and Places +/− is how many places you've gained or lost in class since. Classes show in one order everywhere, fastest first. A gap the app can't measure shows "—".
 - **Int and Gap outside a race:** in practice, qualifying, warmup and testing they show the best-lap difference ("0.432"), or "—" for a driver without a timed lap, and laps behind shows "—". In a race they work as before ("1L").
@@ -235,6 +235,7 @@ New in 0.4.178 and not tried in a session yet, so tell 76SHARKY how it goes.
 - **At the top:** the whole event's time left: the running part plus every part still to come, with iRacing's short gaps between them (shown with "~" when it's an estimate). "Event over" after the last part.
 - **A row per part,** in iRacing's order: **done** (Done ✓, or hidden if you set **Finished parts: Hide**); **running**, with its time left in bold, the warning colour in its last 2 minutes, and a thin progress line; **to come**, with its length and when it starts ("in ~12:30"), as **Upcoming parts show** says.
 - **Races set by laps:** "Leader lap 12 / 30 · ~29:40" (the time worked out from the leader's usual pace), or the laps only (**Lap races show**). "Final lap" at the end.
+- **Practice or qualifying with both a lap count and a time limit** (for example official lone qualifying): it counts down the time, and an upcoming one shows "8:00 · 2 laps".
 - **Clock row** (off to start): the time of day on track, your PC's clock, or both; 12 or 24 hour follows Windows unless you set it.
 - **Colours:** the theme's stripe sits under the event clock, and practice, qualifying, warmup, race and heat names each have their own colour (also on the Session chips); change them on the Session timer's page.
 - The same timers and clocks can go on Relative's and Standings' **header and footer bars** as Session chips.
