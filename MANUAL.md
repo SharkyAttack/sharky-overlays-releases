@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.256** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.259** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -192,6 +192,10 @@ Add it with **+ Add overlay → Pit stop**.
   - Target numbers turn green when your last lap used no more than them, red when it used more.
 - **◎ TARGETS:** a pill on Fuel's header (on to start; the **Targets button** switch in the Targets card hides it) that opens a dock under the table, to change each target (**AUTO** · **STINT** · **FINISH** for Target 1, **GWC** for Target 2, with − / + for the laps) and this track's Spare laps while you drive. It closes by itself after 10 seconds. Your monitors only.
 - Fuel per lap comes from clean laps, remembered per car and track: start, pit, caution, tow and outlier laps are left out, and the lap list says which. The **Last lap** row is your last clean lap. Until you've done one, Fuel says it needs a clean lap. After a caution, "until empty" and Fuel time left don't run long.
+- **Wet and dry are kept apart:** Fuel remembers up to 20 clean dry laps and 20 clean wet laps for each car and track (laps from before this version count as dry). A lap is wet when iRacing calls the track lightly wet or wetter for the whole lap (damp counts as dry); a lap where it changed counts as neither.
+  - **On a wet track** Fuel and every fuel figure (the bars, Pit stop, the stream) use your wet laps, and Fuel shows a blue **WET** tag (dim until you have 3 wet laps).
+  - **No wet laps yet?** It uses your dry laps as a guess: the figures are dimmed with "~" and the tag reads **WET · from dry laps**.
+  - It switches at the line, after the first lap that's wholly wet (or wholly dry again).
 
 ![The Fuel overlay](images/fuel.png)
 
@@ -280,11 +284,13 @@ They work while iRacing is in front. Change them in **Settings → Hotkeys**; a 
 
 The app keeps what it sees while you drive:
 - **Sessions:** each session you drive with the app running, with your finish, laps, best lap, incidents and distance.
-- **Fuel & distance:** fuel per lap for each car and track, and the odometer.
+- **Fuel:** one row per car and track: **Dry per lap**, **Wet per lap**, best clean lap, **Clean laps** ("18 dry · 4 wet") and when you last drove it. **Conditions: All | Dry | Wet** (after the search) narrows it to dry or wet.
+- **Distance:** the odometer's cards, plus distance per car with the tracks you drove it on.
+- **Every table** here has a search box, a filter on each column (the funnel ▾) and sorting (click a column's heading).
 - **Drivers & tags:** tag drivers you want to recognise (friends, people to watch). Tags show as small icons after their names in Relative and Standings. Use **+ Tag a driver** and tag them by name. If a save fails, it says "Couldn't save your driver tags". **Manage tags** opens a box under the drivers list: rename word tags or move them to another group (five coloured group buttons), and add **picture tags of your own** (choose a picture, name it, add it; the app keeps a small copy on your PC).
 - **Career** starts empty ("No history yet. Sessions you drive are recorded here.") and fills up as you drive with the app running.
 - **Handicap races:** every race you've run as host (section 12), with each car's place, finish and laps.
-- **Record every session** (Settings → App) keeps a recording of each session.
+- **Record every session** (Settings → App) keeps a recording of each session. Under it, two clean-ups (both off to start): **Keep only the newest 20 recordings** (5–100) and **Delete recordings older than 30 days** (7–365). They run after a session ends or when the app starts, only once iRacing's sim is closed, and never touch the recording in progress. Deleted recordings go to the Recycle Bin.
 
 ---
 
@@ -327,6 +333,8 @@ The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The
 ![Rig health: Watch this session and Mark this moment](images/rig-health.png)
 
 - It only reads; it never changes iRacing or your other programs.
+- **What a watch saves:** your PC's and iRacing's figures, the programs running, focus changes, USB devices and your shifts. No other drivers' names.
+- **Your watches** are listed with **Delete** and **Delete all** (the one in progress is skipped). It keeps up to 40; past that the oldest goes to the Recycle Bin.
 
 ### Self-test
 
@@ -340,11 +348,12 @@ The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The
 New, so tell 76SHARKY how it goes.
 
 **Tools → Send a recording** packs one of your recorded sessions so you can send it to 76SHARKY, for example after something odd happened in a race.
-- **Your recordings,** newest first: date, track, car, session, length and size. Each has **Show in folder** and **Zip to Desktop**.
+- **Your recordings,** newest first: date, track, car, session, length and size, with a total line on top ("5 recordings · 442 MB · Open folder"). Each has **Show in folder**, **Zip to Desktop** and **Delete**.
+- **Delete** asks first, then moves the recording to the Recycle Bin. It works while the sim runs, but is greyed for a recording still being recorded, saved or zipped.
 - **Zip to Desktop** makes one file, for example "SHARKY recording 2026-12-02 Spa.zip": the recording, the app's logs from around that session (cleaned of personal details, as with **Zip logs to Desktop**) and a short summary of your PC. It checks there's room first, shows its progress, and has **Cancel**.
 - **Not while you drive:** it's greyed while iRacing's sim runs, and if the sim starts during a zip, the zip stops ("Zip it again when you close the sim").
-- **Privacy:** a recording holds that session's other drivers' names, car numbers and lap times.
-- **No recordings yet?** Turn on **Record every session** in **Settings → App**.
+- **Privacy:** a recording includes everyone in that session as iRacing sent it: their iRacing names and IDs, car numbers and lap times. Send it only to someone you'd show that session to.
+- **No recordings yet?** Turn on **Record every session** in **Settings → App**, where you can also have old recordings cleared out (section 7).
 
 ---
 
