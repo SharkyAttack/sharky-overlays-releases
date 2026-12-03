@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.251** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.256** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -41,7 +41,7 @@ Windows **Settings → Apps → Installed apps → SHARKY Overlays → Uninstall
 
 ### The app window
 The icon bar on the left has the places:
-- **Home:** is everything ready (iRacing, overlays, recording), a **Health** line ("✓ All good" or what's wrong, with a button that fixes it), this session's position, best lap, iRating change and incidents, quick buttons, recent sessions and a short set-up checklist.
+- **Home:** is everything ready (iRacing, overlays, recording), a **Health** line ("✓ All good" or what's wrong, with a button that fixes it; "couldn't save" if the app fails to write a file to your disk), this session's position, best lap, iRating change and incidents, quick buttons, recent sessions and a short set-up checklist.
 - **Overlays:** your monitors drawn to scale with every overlay on them, the **Themes**, one page per overlay with all its settings, and **+ Add overlay**. The **eye** on each overlay's row in the list turns that overlay off on your monitors (and in VR and Arrange) without removing it: it stops completely, its settings are kept, and its OBS page keeps working if OBS has it open. Off rows are dimmed, and the overlay page's switch reads **Shown** or **Off**. Click it again to turn it back on.
 - **Stream:** only once you switch the stream tools on (section 8).
 - **Race data:** your sessions, fuel and distance, driver tags (section 7).
@@ -165,7 +165,7 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 ![The pit box strip on pit road](images/pit-box-strip.png)
 
 ### Pit clicks and race admin need administrator mode (if iRacing uses it)
-If you run iRacing **as administrator**, the app must be too, or Windows blocks the clicks. When a pit click can't go through, the overlay always says why. Fix it with **Restart as administrator** (for pit clicks and race admin) in the tray, or turn on **Settings → App → Always start as administrator** (Windows asks once).
+If you run iRacing **as administrator**, the app must be too, or Windows blocks the clicks. The app only warns you when iRacing really runs at a higher level than the app; otherwise it just tries the clicks. When a pit click can't go through, the overlay always says why. Fix it with **Restart as administrator** (for pit clicks and race admin) in the tray, or turn on **Settings → App → Always start as administrator** (Windows asks once).
 
 ### Pit stop overlay
 Add it with **+ Add overlay → Pit stop**.
@@ -281,7 +281,7 @@ They work while iRacing is in front. Change them in **Settings → Hotkeys**; a 
 The app keeps what it sees while you drive:
 - **Sessions:** each session you drive with the app running, with your finish, laps, best lap, incidents and distance.
 - **Fuel & distance:** fuel per lap for each car and track, and the odometer.
-- **Drivers & tags:** tag drivers you want to recognise (friends, people to watch). Tags show as small icons after their names in Relative and Standings. Use **+ Tag a driver** and tag them by name. **Manage tags** opens a box under the drivers list: rename word tags or move them to another group (five coloured group buttons), and add **picture tags of your own** (choose a picture, name it, add it; the app keeps a small copy on your PC).
+- **Drivers & tags:** tag drivers you want to recognise (friends, people to watch). Tags show as small icons after their names in Relative and Standings. Use **+ Tag a driver** and tag them by name. If a save fails, it says "Couldn't save your driver tags". **Manage tags** opens a box under the drivers list: rename word tags or move them to another group (five coloured group buttons), and add **picture tags of your own** (choose a picture, name it, add it; the app keeps a small copy on your PC).
 - **Career** starts empty ("No history yet. Sessions you drive are recorded here.") and fills up as you drive with the app running.
 - **Handicap races:** every race you've run as host (section 12), with each car's place, finish and laps.
 - **Record every session** (Settings → App) keeps a recording of each session.
@@ -316,12 +316,12 @@ The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The
 
 ## 9. Rig health
 
-**Tools** has extra tools that sit outside the overlays: **Rig health**, **Self-test** and **VR**. Each page starts with a short card saying what the tool is, what it does and when to use it, and ends with a **How to use** card.
+**Tools** has extra tools that sit outside the overlays: **Rig health**, **Self-test**, **Send a recording** and **VR**. Each page starts with a short card saying what the tool is, what it does and when to use it, and ends with a **How to use** card.
 
 **Tools → Rig health** finds the likely cause when you feel lag or a missed shift while you drive. Use it when a session felt laggy or a shift didn't go in.
 - Switch on **Watch this session**: it records each iRacing session once a second (frame rate, data stalls, PC load, other programs, shifts, force feedback) until you switch it off, even after a restart. It's very light: about 1 MB an hour.
 - Press **Alt+Shift+M** (or **⚑ Mark this moment**) when something feels wrong. It never takes the keyboard from iRacing.
-- Afterwards the report opens on that moment with the likely cause (another window taking focus, and which one; data stalls; busy programs, one note per busy stretch; USB drop-outs; a shift that didn't get through) and what was ruled out.
+- Afterwards the report opens on that moment with the likely cause (another window taking focus, and which one; data stalls; busy programs, one note per busy stretch; USB drop-outs; a shift that didn't get through) and what was ruled out. It only blames a busy PC for a late read when the PC really was busy; a downshift that iRacing's over-rev protection refused is a note, not a fault; and shifts during a gap in iRacing's data aren't judged.
 - **Learn my paddles** sets up the shift check (sitting in the car: Upshift and pull that paddle, then Downshift).
 
 ![Rig health: Watch this session and Mark this moment](images/rig-health.png)
@@ -335,6 +335,17 @@ The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The
 ![Tools, Self-test: the warning box and Run](images/self-test.png)
 
 **Tools → Self-test** checks the app stays light on your PC. Use it after an update, after changing your layout a lot, or if the overlays feel slow. The app restarts and plays a race on your layout for about a minute (leave the PC alone meanwhile), then shows **App CPU**, **Memory**, **Graphics card**, **Overlay drawing** (for example "99 % of draws took 3.95 ms or less", against "99 % within 4 ms"; any draw over 50 ms gets a note splitting it into the drawing and the wait on the graphics card or screen) and **Inputs smoothness**, each passed or failed against its limit, and how busy the rest of the PC was. A line over its limit only because other programs kept the PC busy shows as **Advice** (amber), not a fail; so does a graphics card figure of 2 to 6 %. It plays your biggest recording (**Settings → App → Record every session** keeps one of each session you drive), or a made-up demo race if you have none yet. **Earlier runs** keeps every result with its version. The limits fit your PC: a short speed check sets how much slower than the reference PC yours is, and the drawing and CPU limits grow with it, within what still looks smooth. It runs once the app has settled (about 10 seconds after it starts with iRacing closed) and again before a self-test's race plays, never while you drive, and uses the middle of its last five readings, so one taken while the PC was busy doesn't change your limits. A PC less than 15 % slower than the reference keeps the reference limits.
+
+### Send a recording
+New, so tell 76SHARKY how it goes.
+
+**Tools → Send a recording** packs one of your recorded sessions so you can send it to 76SHARKY, for example after something odd happened in a race.
+- **Your recordings,** newest first: date, track, car, session, length and size. Each has **Show in folder** and **Zip to Desktop**.
+- **Zip to Desktop** makes one file, for example "SHARKY recording 2026-12-02 Spa.zip": the recording, the app's logs from around that session (cleaned of personal details, as with **Zip logs to Desktop**) and a short summary of your PC. It checks there's room first, shows its progress, and has **Cancel**.
+- **Not while you drive:** it's greyed while iRacing's sim runs, and if the sim starts during a zip, the zip stops ("Zip it again when you close the sim").
+- **Privacy:** a recording holds that session's other drivers' names, car numbers and lap times.
+- **No recordings yet?** Turn on **Record every session** in **Settings → App**.
+
 ---
 
 ## 10. VR (OpenKneeboard)
