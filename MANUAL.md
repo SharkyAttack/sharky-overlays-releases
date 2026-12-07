@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.264** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.275** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -42,7 +42,7 @@ Windows **Settings → Apps → Installed apps → SHARKY Overlays → Uninstall
 ### The app window
 The icon bar on the left has the places:
 - **Home:** is everything ready (iRacing, overlays, recording), a **Health** line ("✓ All good" or what's wrong, with a button that fixes it; "couldn't save" if the app fails to write a file to your disk), this session's position, best lap, iRating change and incidents, quick buttons, recent sessions and a short set-up checklist.
-- **Overlays:** your monitors drawn to scale with every overlay on them, the **Themes**, one page per overlay with all its settings, and **+ Add overlay**. The **eye** on each overlay's row in the list turns that overlay off on your monitors (and in VR and Arrange) without removing it: it stops completely, its settings are kept, and its OBS page keeps working if OBS has it open. Off rows are dimmed, and the overlay page's switch reads **Shown** or **Off**. Click it again to turn it back on.
+- **Overlays:** your monitors drawn to scale with every overlay on them, the **Themes**, one page per overlay with all its settings, and **+ Add overlay**. The **eye** on each overlay's row in the list turns that overlay off on your monitors (and in Arrange) without removing it: its monitor window closes, its settings are kept, and its VR panel and OBS page keep working if they're open. So eye off with its VR panel open means **VR only**. Off rows are dimmed, and the overlay page's switch reads **Shown** or **Off**. Click it again to turn it back on.
 - **Stream:** only once you switch the stream tools on (section 8).
 - **Race data:** your sessions, fuel and distance, driver tags (section 7).
 - **Tools:** **Rig health**, **Self-test** and **VR** (sections 9 and 10).
@@ -159,7 +159,7 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
   - **SHARKY auto fuel** (**S**): the app sets the pit fuel every lap, enough for the next stop plus this track's **Spare laps** (see Fuel, below), the same as letting the Pit stop overlay set the fuel every lap.
 
   The small letter in the can's corner says which one it is, and lights while it's on; rest the mouse on the can to see it in words. It's new, so tell 76SHARKY how it goes.
-- **Pit box strip:** on pit road, a strip shows pit entry and exit, your box and you, counting down to your box ("BOX 42 m"); green IN BOX, red PAST. The app knows many tracks' pit roads already; on a new one it **learns the pit entry and exit the first time you drive through**, and until then the exit is a guess, drawn dashed. On a track it hasn't learned yet, the strip doesn't show on your very first drive out of the stall or garage; after one drive into pit road, that track is remembered.
+- **Pit box strip:** on pit road, a strip shows pit entry and exit, your box and you, counting down to your box ("BOX 42 m"); green IN BOX, red PAST. The app knows many tracks' pit roads already; on a new one it **learns the pit entry and exit the first time you drive through**, only from the part you actually drove, and until then the exit is a guess, drawn dashed. If a learned pit road can't be right, the app ignores it and shows the dashed guess again. On a track it hasn't learned yet, the strip doesn't show on your very first drive out of the stall or garage; after one drive into pit road, that track is remembered.
 
 ![Inputs with tyres and pit icons](images/inputs.png)
 
@@ -179,6 +179,7 @@ Add it with **+ Add overlay → Pit stop**.
 
 ### Fuel
 - **Click any row** (Average, Last 5…) to make it your strategy; the header and pit window use it.
+- **Row names** (Rows card): **Full** (Average, Last 5…) or **Short** (AVG, LAST, L5, L10, MIN, MAX, T1, T2) for a narrower Fuel.
 - **Time until empty** (a switch in the Header card): under the fuel, how long it lasts ("~32:10 until empty") with the race laps left.
 - **Race laps left in a timed race** is one estimate shared by Fuel, the laps chips, Relative's header and Standings' class line, so they always agree. It uses iRacing's own count when it has one, else the leader's recent laps and the time left (counting the lap the leader finishes after the clock runs out), else your own pace. A lapped car is shown one lap fewer, and caution and pit laps don't drag the pace down. Fuel says which it used, for example "~11.90 race laps left · leader's pace · 1 lap down" (or iRacing, your pace, caution); Standings' class line shows a whole number ("L11 / ~18").
 - **Cautions and green-white-checkered (GWC)**, in timed and lap races: under a caution, laps left counts down when the race counts caution laps and holds when it doesn't ("caution" or "caution, laps held"). iRacing doesn't say which, so the app learns it from iRacing's own counts and holds until then, the fuel-safe side ("caution, held: rule unknown"). When the race has GWC on, laps left shows what a GWC could add ("GWC: up to 4 more") and moves live with each attempt ("GWC 1 of 3", "GWC 3 of 3, last"); once the limit is used, "GWC limit: ends under caution". A lapped car is never tagged "lap down" in a lap race.
@@ -329,7 +330,7 @@ The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The
 **Tools → Rig health** finds the likely cause when you feel lag or a missed shift while you drive. Use it when a session felt laggy or a shift didn't go in.
 - Switch on **Watch this session**: it records each iRacing session once a second (frame rate, data stalls, PC load, other programs, shifts, force feedback) until you switch it off, even after a restart. It's very light: about 1 MB an hour.
 - Press **Alt+Shift+M** (or **⚑ Mark this moment**) when something feels wrong. It never takes the keyboard from iRacing.
-- Afterwards the report opens on that moment with the likely cause (another window taking focus, and which one; data stalls; busy programs, one note per busy stretch; USB drop-outs; a shift that didn't get through) and what was ruled out. It only blames a busy PC for a late read when the PC really was busy; a downshift that iRacing's over-rev protection refused is a note, not a fault; and shifts during a gap in iRacing's data aren't judged.
+- Afterwards the report opens on that moment with the likely cause (another window taking focus, and which one; data stalls; busy programs, one note per busy stretch; USB drop-outs; a shift that didn't get through, the app itself working above your PC's limit from the Self-test for a minute or more) and what was ruled out. It only blames a busy PC for a late read when the PC really was busy; a downshift that iRacing's over-rev protection refused is a note, not a fault; and shifts during a gap in iRacing's data aren't judged.
 - **Learn my paddles** sets up the shift check (sitting in the car: Upshift and pull that paddle, then Downshift).
 
 ![Rig health: Watch this session and Mark this moment](images/rig-health.png)
@@ -366,7 +367,11 @@ Your overlays as panels in your headset, through **OpenKneeboard** (free; instal
 2. **Add to OpenKneeboard** offers your overlays as SHARKY panels (**Remove** takes them out again). If OpenKneeboard isn't installed yet, it says so.
 3. Restart OpenKneeboard, add a tab → **SHARKY** → a panel, and place it in OpenKneeboard's own settings.
 - Each panel has every feature of its monitor version, made bigger to read in a headset, with a **suggested size** at 70 and 100 cm.
+- **VR panels have their own sizes,** on each overlay's **In VR** tab (the third tab on its page): **Text size** (50–250 %), **Width / Height** in cm at 70 cm (Auto keeps the panel as small as its text needs), **Background** and, for the Track map, **Track thickness**. A live preview and a line saying how big to make the panel in OpenKneeboard are on the tab too. They start at Text 100 % and Background 90 %, not your monitor sizes. Everything else (rows, columns, options) follows your monitor version. The tab's preview shows the panel over a cockpit-like background; text under 100 % may be hard to read on Quest-class headsets.
 - A panel shows only overlays in the layout you're using: if its overlay isn't in this layout, the panel says so (and **Tools → VR** warns you); add that overlay to the layout, or switch layout.
+- **Standings in the headset** shows every driver, up to 40 rows, at full text size; the panel ends at its last driver and doesn't follow the Height you set for your monitor.
+- **Close monitor windows while you're in VR** (Tools → VR, on to start): while an overlay's panel is open in your headset, its window on your monitors closes, which saves your PC work. OBS pages keep working.
+- **When panels show** (Tools → VR): panels hide in the garage and outside a session (both on to start), and the Pit stop panel stays empty off pit road. In a replay each panel follows its overlay's own **Show it** setting. Only SHARKY panels hide; OpenKneeboard's other tabs are untouched.
 - **Sharpness:** Standard (Quest, Index, PSVR2) or High resolution (Pimax, Bigscreen Beyond and similar).
 
 ![Tools, VR](images/vr-check.png)
@@ -471,7 +476,7 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 | Clicking a tyre or pit icon does nothing | The overlay says why. Out of the car (garage, spectating, a replay), pit clicks can't change anything; race admin still works there, except in a saved replay file, a recording or Simulate. If iRacing runs as administrator and the app doesn't: **Restart as administrator (pit clicks, race admin)** in the tray. Also check **Clickable tyres** is on; with **Click twice to change** on, the first click arms the tyre ("Click again"). |
 | A hotkey does nothing | Another program has it. Pick another in **Settings → Hotkeys**. |
 | Text is hard to read | Raise the overlay's **Text size** or **Background**. |
-| A name is cut off | Raise **Name width** on that Relative or Standings. |
+| A name is cut off | Raise **Name width** on that Relative or Standings (1–40 letters; type it in the box). Names longer than that end in "…"; at 1–3 letters you see just the first letters, with no "…". |
 | Fuel says it needs a clean lap | Drive one full lap without touching pit road. |
 | The pit box strip's exit is dashed | First time on this track's pit road: it learns entry and exit as you drive through. |
 | The Track map shows a plain line | That track's map isn't in your version yet; it comes in an update. |
