@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.287** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.288** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -303,6 +303,7 @@ In a headset, or with OpenKneeboard, you can't click the overlays. Hotkeys work 
 - **What asks first still asks:** the question shows on the panel as usual; press **Yes** (or click) within 5 seconds to send it, or **No** to drop it. If the overlay isn't showing anywhere, an action that asks is refused instead (it has nowhere to ask), and the note says so.
 - **Admin hotkeys need race admin on**, and a control that's greyed out right now (Caution laps outside a caution, for example) does nothing on its hotkey either, and says why.
 - **With the overlays hidden,** actions that don't ask are still sent; the result shows in the tray icon's tooltip and on the page's **Last:** line.
+- **Try it safely first:** on Standings' or the Lineup's page, click the preview. **↑ ↓** pick a driver, then a letter: on Standings **D** drive-through, **C** clear penalty, **E** end of line, **W** wave around, **M** mute; on the Lineup **B** send to back, **O** leave out, **I** put back in. A list under the preview shows them while it has focus. Each press shows what would be sent, or why it's refused; nothing goes to iRacing. (The preview uses letters because your real hotkeys never reach the app's own window: Windows takes them first.)
 - **Never on a hotkey:** Disqualify and Remove from session (they can't be undone). They stay in the driver menu.
 
 **The chat lines** (the iRacing Quick Text lines the app sends: the Woodpecker's and Auto fuel's) are on the Hotkeys page too, in their overlay's card. Each is one setting: change it there or on the overlay's page, and both show the change.
