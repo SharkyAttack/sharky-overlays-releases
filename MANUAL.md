@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.284** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.287** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -46,7 +46,8 @@ The icon bar on the left has the places:
 - **Stream:** only once you switch the stream tools on (section 8).
 - **Race data:** your sessions, fuel and distance, driver tags (section 7).
 - **Tools:** **Rig health**, **Self-test** and **VR** (sections 9 and 10).
-- **Settings:** hotkeys, administrator mode, Start with Windows, units, race positions, monitors, and **About and help** (this manual, What's new, **Logs for 76SHARKY**).
+- **Hotkeys:** every hotkey in one place, and the chat lines (section 6).
+- **Settings:** administrator mode, Start with Windows, units, race positions, monitors, and **About and help** (this manual, What's new, **Logs for 76SHARKY**).
 
 The **top bar** has the Layout picker, the Car picker, **▶ Simulate**, **✎ Arrange on monitors**, **Hide overlays**, **Units** and **⏻ Quit**.
 
@@ -154,7 +155,7 @@ Under the settings, a **How to use** card says in a few lines what the overlay i
 - **Tyres:** colour = heat against the car's tyre window, height = tread left. iRacing only measures them in your pit stall, so they show **AT THIS STOP**, then **LAST STOP** on track.
 - **Click a tyre** to change it (or keep it) at your next stop. The **pit icons** beside them switch auto fuel, tear-off and fast repair.
 
-- **Auto fuel** needs a one-time setup: in iRacing, go to **Settings → Keybinds → Text Chat** and, under **Quick Text Chat**, type `#!autofuel$` into a line you don't use (or replace one you don't need). Then pick the same line under **Auto fuel chat line** in Inputs' Tyres & pit buttons card: **Line 1 (top)** to **Line 15 (bottom)**, counting from the top; the key beside it doesn't matter.
+- **Auto fuel** needs a one-time setup: in iRacing, go to **Settings → Keybinds → Text Chat** and, under **Quick Text Chat**, type `#!autofuel$` into a line you don't use (or replace one you don't need). Then pick the same line under **Auto fuel chat line** in Inputs' Tyres & pit buttons card (or on the Hotkeys page; it's the same setting): **Line 1 (top)** to **Line 15 (bottom)**, counting from the top; the key beside it doesn't matter.
 - **Fuel button does** (same card) picks what the fuel can does when you click it:
   - **iRacing auto fuel** (**A**): switches iRacing's own auto fuel on and off, through that chat line;
   - **Full tank** (**F**, what a new Inputs starts with): sets the pit fuel to fill the tank; click again to clear it;
@@ -270,19 +271,41 @@ New, and not tried in a session yet, so tell 76SHARKY how it goes.
 
 ## 6. Hotkeys
 
+Every hotkey has its own place: **Hotkeys** in the icon bar on the left, between Tools and Settings. The keys are in cards by the overlay they work on: **App**, **Standings · Race admin**, **Lineup · Handicap race**, **Inputs · Pit stop**, **Delta** and **Rig health**. Each card links to its overlay's page. **Find a hotkey** filters the list as you type.
+
+These have a key to start with:
+
 | Keys | Does |
 |---|---|
 | **Alt+Shift+B** | Arrange overlays (and finish) |
+| **Alt+Shift+H** | Hide / show overlays (the stream's graphics stay; a handicap race or race admin keeps running while they're hidden) |
 | **Alt+Shift+D** | Next Delta reference |
-| **Alt+Shift+M** | Mark a moment for Rig health |
+| **Alt+Shift+M** | Mark this moment for Rig health |
 | **Alt+Shift+A** | Race admin tools on / off (when you host) |
 | **Alt+Shift+G** | Start a handicap race (when you host; does nothing while one is running) |
 | **Alt+Shift+X** | Cancel the handicap race at once |
 | **Alt+Shift+L** | Post the lineup to iRacing's chat (when you host) |
 
-They work while iRacing is in front. Change them in **Settings → Hotkeys**; a crossed-out key means another program already has it, and it starts working by itself once that program lets go (the tray and Settings list every taken hotkey).
-- **A lone F key (F1–F12) or a plain letter can't be a hotkey:** the app would get it before iRacing, so that key would stop working in iRacing. Use a combination with Ctrl, Alt or Shift (Shift+F-keys are fine). If you had one, Settings says so and uses the default until you change it.
+**All the others start Not set,** so nothing clashes with your own iRacing keys, button box or other programs; each card's title says how many aren't set. Set only the ones you need:
+- **App:** **Yes** and **No**, to answer a question an action asks before it's sent.
+- **Standings · Race admin** (with race admin on): **Throw a yellow**, **Caution laps +1 / −1**, **Restart: single / double**, **Pit road: open / closed**, **Clear all penalties**, **Hold the grid 2 / 5 / 10 min**, **Start now**, **Woodpecker on / off**, and for the picked driver (below) **Drive-through**, **Clear penalty**, **End of line**, **Wave around** and **Mute / allow chat**.
+- **Lineup · Handicap race:** **Start only**, **Restart**, **End now**, **Laps / time + / −**, **Laps ⇄ Time**, and for the picked driver **Send to back**, **Leave out** and **Put back in order**.
+- **Inputs · Pit stop:** **Tyre LF / RF / LR / RR** (each switches), **All four tyres**, **No tyres**, **Tear-off**, **Fast repair**, **Fuel: full tank**, **SHARKY sets the fuel** and **Auto fuel on / off**.
+
+**Setting one:** **Set…**, then press the keys (Esc cancels); **×** clears it; **Default** puts back its original key; **Reset to defaults** at the bottom does every hotkey (it asks first). Each row says how it stands, in words: **Works**, **Not set**, **In use by another program** (it starts working by itself once that program lets go), or **Also used by** another hotkey here (neither works until you change one). **Last:** under the intro shows the last hotkey you pressed and what happened ("sent", or why not), so you can check a key without looking at the overlay. Settings → Hotkeys is just a link to this page.
+- **A lone F key (F1–F12) or a plain letter can't be a hotkey:** the app would get it before iRacing, so that key would stop working in iRacing. Use a combination with Ctrl, Alt or Shift (Shift+F-keys are fine). If you had one, the page says so and uses the default until you change it.
 - **Wheel buttons** can't be set as hotkeys directly. To use one, have a Stream Deck, or your wheel's own software, send the key combination.
+
+### Running a race without the mouse (VR)
+
+In a headset, or with OpenKneeboard, you can't click the overlays. Hotkeys work while iRacing is in front, in VR and with the overlays hidden, so you can run a race from them:
+- **The picked driver:** **Pick next driver** picks the car just behind you, **Pick previous driver** the car just ahead; more presses move down or up the list (skipping you) and wrap round at the ends. The picked row gets an outline in the theme's admin colour and a **▶**, and the race panel says **Picked: #12 …**. Standings and the Lineup share the one pick. It goes after 10 seconds without a press, when race admin goes off, or when the session changes. Then press a driver hotkey, such as **Drive-through** or **End of line**.
+- **What asks first still asks:** the question shows on the panel as usual; press **Yes** (or click) within 5 seconds to send it, or **No** to drop it. If the overlay isn't showing anywhere, an action that asks is refused instead (it has nowhere to ask), and the note says so.
+- **Admin hotkeys need race admin on**, and a control that's greyed out right now (Caution laps outside a caution, for example) does nothing on its hotkey either, and says why.
+- **With the overlays hidden,** actions that don't ask are still sent; the result shows in the tray icon's tooltip and on the page's **Last:** line.
+- **Never on a hotkey:** Disqualify and Remove from session (they can't be undone). They stay in the driver menu.
+
+**The chat lines** (the iRacing Quick Text lines the app sends: the Woodpecker's and Auto fuel's) are on the Hotkeys page too, in their overlay's card. Each is one setting: change it there or on the overlay's page, and both show the change.
 
 ---
 
@@ -428,7 +451,7 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 
 ![Standings' HANDICAP panel](images/handicap-panel.png)
 
-- **The host, for the Woodpecker:** in iRacing, go to **Settings → Keybinds → Text Chat**. Under **Quick Text Chat** there are 15 lines: type `!clearall$` into one you don't use (the `$` makes iRacing send it at once), or replace one you don't need. Then in the app's **Race admin** card, under **Woodpecker chat line**, pick the same line: **Line 1 (top)** to **Line 15 (bottom)**, counting from the top (the key beside it doesn't matter). It warns you if that's your auto fuel line.
+- **The host, for the Woodpecker:** in iRacing, go to **Settings → Keybinds → Text Chat**. Under **Quick Text Chat** there are 15 lines: type `!clearall$` into one you don't use (the `$` makes iRacing send it at once), or replace one you don't need. Then in the app's **Race admin** card (or on the Hotkeys page; it's the same setting), under **Woodpecker chat line**, pick the same line: **Line 1 (top)** to **Line 15 (bottom)**, counting from the top (the key beside it doesn't matter). It warns you if that's your auto fuel line.
 - If iRacing runs as administrator, restart the app as administrator too (tray or Settings), or Windows blocks the chat lines.
 
 ### The Lineup
@@ -477,7 +500,7 @@ Handicap races and the Woodpecker are for the person **hosting**. The Woodpecker
 | Overlays look tiny on a 4K or laptop screen | Switch on **Settings → App → Follow Windows scaling**: overlays are then drawn at that monitor's Windows scaling. |
 | They vanished when I left iRacing | As designed: they hide 8 s after the session ends. |
 | Clicking a tyre or pit icon does nothing | The overlay says why. Out of the car (garage, spectating, a replay), pit clicks can't change anything; race admin still works there, except in a saved replay file, a recording or Simulate. If iRacing runs as administrator and the app doesn't: **Restart as administrator (pit clicks, race admin)** in the tray. Also check **Clickable tyres** is on; with **Click twice to change** on, the first click arms the tyre ("Click again"). |
-| A hotkey does nothing | Another program has it. Pick another in **Settings → Hotkeys**. |
+| A hotkey does nothing | Look at its row on the **Hotkeys** page: **Not set**, **In use by another program** or **Also used by** says why. Pick another key there. |
 | Text is hard to read | Raise the overlay's **Text size** or **Background**. |
 | A name is cut off | Raise **Name width** on that Relative or Standings (1–40 letters; type it in the box). Names longer than that end in "…"; at 1–3 letters you see just the first letters, with no "…". |
 | Fuel says it needs a clean lap | Drive one full lap without touching pit road. |
