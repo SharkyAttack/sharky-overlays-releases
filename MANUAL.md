@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.288** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.291** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -43,11 +43,11 @@ Windows **Settings → Apps → Installed apps → SHARKY Overlays → Uninstall
 The icon bar on the left has the places:
 - **Home:** is everything ready (iRacing, overlays, recording), a **Health** line ("✓ All good" or what's wrong, with a button that fixes it; "couldn't save" if the app fails to write a file to your disk), this session's position, best lap, iRating change and incidents, quick buttons, recent sessions and a short set-up checklist.
 - **Overlays:** your monitors drawn to scale with every overlay on them, the **Themes**, one page per overlay with all its settings, and **+ Add overlay**. The **eye** on each overlay's row in the list turns that overlay off on your monitors (and in Arrange) without removing it: its monitor window closes, its settings are kept, and its VR panel and OBS page keep working if they're open. So eye off with its VR panel open means **VR only**. Off rows are dimmed, and the overlay page's switch reads **Shown** or **Off**. Click it again to turn it back on.
-- **Stream:** only once you switch the stream tools on (section 8).
+- **OBS links:** every overlay's link for OBS, and the **Can OBS see it?** check (section 8).
 - **Race data:** your sessions, fuel and distance, driver tags (section 7).
 - **Tools:** **Rig health**, **Self-test** and **VR** (sections 9 and 10).
 - **Hotkeys:** every hotkey in one place, and the chat lines (section 6).
-- **Settings:** administrator mode, Start with Windows, units, race positions, monitors, and **About and help** (this manual, What's new, **Logs for 76SHARKY**).
+- **Settings:** administrator mode, Start with Windows, units, race positions, monitors, **Series and league names** (in Settings → App: where the Series chip's names come from; your copy uses the **built-in list of official series**, and league names only come from a names file), and **About and help** (this manual, What's new, **Logs for 76SHARKY**).
 
 The **top bar** has the Layout picker, the Car picker, **▶ Simulate**, **✎ Arrange on monitors**, **Hide overlays**, **Units** and **⏻ Quit**.
 
@@ -326,27 +326,22 @@ The app keeps what it sees while you drive:
 
 ## 8. Streaming with OBS (optional)
 
-Off to start. Turn on **Settings → App → Stream tools** if you stream. You then get:
-
-![Settings, App, Stream tools](images/stream-tools-switch.png)
-
+Every overlay can be a browser source in your own OBS scenes. There's nothing to switch on:
 - an **On stream** tab on each overlay. It starts with **Use on stream**: off, the app does no work for that overlay's OBS page, which stays blank; on, it draws it. Overlays you had before 0.4.245 start on, new ones off, and copying the overlay's OBS link turns it on. A broadcast mark in **Your overlays** shows which are on (overlays without a stream page, such as the Side spotter, have no On stream tab and never show one). Below it: the stream version, the same as your monitors unless you change something (a setting that differs shows "≠ monitors"), and its **OBS link** and size;
-- the **Stream** place, with **Status** (every overlay's link, **Copy all OBS links**), **Crew** and the **OBS check**.
+- the **OBS links** place in the icon bar: **Overlays on stream** lists every overlay's link (**Copy link**, or **Copy all overlay links**) with the size to give it in OBS, and **Can OBS see it?** below the list checks that OBS reaches the app.
 
 **Adding an overlay to your own OBS scene:**
-1. In **Stream → OBS check**, press **Copy link** on the overlay (this also turns on its **Use on stream**).
+1. In **OBS links**, press **Copy link** on the overlay (this also turns on its **Use on stream**).
 2. In OBS, select your scene, then **Sources → + → Browser**, and name it.
 3. Paste the link into **URL**, and set **Width** and **Height** to the size shown beside the overlay.
 4. Leave **"Shutdown source when not visible"** off.
 5. Press OK. Change its stream theme on the overlay's **On stream** tab; OBS picks it up by itself.
 
-The OBS check shows "Seen from OBS" for each overlay once OBS has loaded it. The app must be running while OBS is open.
+**Can OBS see it?** shows "Seen from OBS" for each overlay once OBS has loaded it. The app must be running while OBS is open.
 
 **Links copied before 0.4.245** (or typed by hand) don't name their overlay, so they keep running whatever **Use on stream** says. Copy the link again and paste it into the OBS source to let the switch control it.
 
-![Stream, OBS check](images/obs-check.png)
-
-**Crew:** add **your Twitch channel** to list who chatted, subbed, gifted, cheered or raided in the last 8 hours. The app only reads chat, anonymously; it never posts. **Hide these accounts** keeps bots out.
+![OBS links, Can OBS see it?](images/obs-check.png)
 
 ---
 
