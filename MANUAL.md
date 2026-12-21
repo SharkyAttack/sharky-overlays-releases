@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.291** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.295** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -47,7 +47,7 @@ The icon bar on the left has the places:
 - **Race data:** your sessions, fuel and distance, driver tags (section 7).
 - **Tools:** **Rig health**, **Self-test** and **VR** (sections 9 and 10).
 - **Hotkeys:** every hotkey in one place, and the chat lines (section 6).
-- **Settings:** administrator mode, Start with Windows, units, race positions, monitors, **Series and league names** (in Settings → App: where the Series chip's names come from; your copy uses the **built-in list of official series**, and league names only come from a names file), and **About and help** (this manual, What's new, **Logs for 76SHARKY**).
+- **Settings:** administrator mode, Start with Windows, units, race positions, monitors, **Series and league names** (in Settings → App: where the Series chip's names come from; your copy uses the **built-in list of official series**, and league names only come from a names file), and **About and help** (this manual, What's new, **Logs for 76SHARKY**, and **Open this app in your web browser**: the same pages as the app window, handy on another monitor; the app must be running, and it works on this PC only).
 
 The **top bar** has the Layout picker, the Car picker, **▶ Simulate**, **✎ Arrange on monitors**, **Hide overlays**, **Units** and **⏻ Quit**.
 
