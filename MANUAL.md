@@ -1,6 +1,6 @@
 # SHARKY Overlays: user manual
 
-*Covers version **0.4.300** of the public test version. Settings → About and help → What's new lists every change.*
+*Covers version **0.4.301** of the public test version. Settings → About and help → What's new lists every change.*
 
 SHARKY Overlays shows live iRacing information on your monitors while you race: Relative, Standings, Inputs, Fuel, a Track map and more. The overlays sit on top of iRacing, you click straight through them, and they **never take the keyboard from iRacing**. If you stream, the same overlays can go into your own OBS scenes.
 
@@ -317,7 +317,7 @@ The app keeps what it sees while you drive:
 - **Fuel:** one row per car and track: **Dry per lap**, **Wet per lap**, best clean lap, **Clean laps** ("18 dry · 4 wet") and when you last drove it. **Conditions: All | Dry | Wet** (after the search) narrows it to dry or wet.
 - **Distance:** the odometer's cards, plus distance per car with the tracks you drove it on.
 - **Every table** here has a search box, a filter on each column (the funnel ▾) and sorting (click a column's heading).
-- **Drivers & tags:** tag drivers you want to recognise (friends, people to watch). Tags show as small icons after their names in Relative and Standings. Use **+ Tag a driver** and tag them by name. If a save fails, it says "Couldn't save your driver tags". **Manage tags** opens a box under the drivers list: rename word tags or move them to another group (five coloured group buttons), and add **picture tags of your own** (choose a picture, name it, add it; the app keeps a small copy on your PC).
+- **Drivers & tags:** tag drivers you want to recognise (friends, people to watch). Tags show as small pictures after their names in Relative and Standings: word tags like Dangerous, Clean or Hot Lapper have their own picture, in full colour in every theme; Real life tags and tags you make yourself show their group icon. Use **+ Tag a driver** and tag them by name. If a save fails, it says "Couldn't save your driver tags". **Manage tags** opens a box under the drivers list: rename word tags or move them to another group (five coloured group buttons), and add **picture tags of your own** (choose a picture, name it, add it; the app keeps a small copy on your PC). On a word tag, **Change picture…** uses a picture of yours instead (PNG with a transparent background looks best), and **Use the built-in picture** goes back to the one that comes with the app (**Use the group icon** on a word tag that has no built-in picture).
 - **Career** starts empty ("No history yet. Sessions you drive are recorded here.") and fills up as you drive with the app running.
 - **Handicap races:** every race you've run as host (section 12), with each car's place, finish and laps.
 - **Record every session** (Settings → App) keeps a recording of each session. Under it, two clean-ups (both off to start): **Keep only the newest 20 recordings** (5–100) and **Delete recordings older than 30 days** (7–365). They run after a session ends or when the app starts, only once iRacing's sim is closed, and never touch the recording in progress. Deleted recordings go to the Recycle Bin.
